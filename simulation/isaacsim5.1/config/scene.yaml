@@ -1,0 +1,60 @@
+# ──────────────────────────────────────
+# 仿真启动参数
+# ──────────────────────────────────────
+simulation:
+  headless: false
+  window_width: 1280
+  window_height: 720
+
+# ──────────────────────────────────────
+# 世界参数
+# ──────────────────────────────────────
+world:
+  stage_units: 1.0
+  physics_dt: 0.0166667
+  render_dt: 0.0166667
+
+# ──────────────────────────────────────
+# 地面
+# ──────────────────────────────────────
+ground:
+  z_position: 0.0
+  visible: true
+  static_friction: 0.5
+  dynamic_friction: 0.5
+  restitution: 0.0
+
+# ──────────────────────────────────────
+# 光照
+# ──────────────────────────────────────
+lights:
+  dome:
+    enabled: true
+    intensity: 500.0
+    color: [1.0, 1.0, 1.0]
+  distant:
+    enabled: true
+    intensity: 3000.0
+    color: [1.0, 1.0, 0.95]
+    angle: 0.53
+    direction: [-45.0, 30.0, 0.0]
+
+# ──────────────────────────────────────
+# 机器人配置文件路径
+# ──────────────────────────────────────
+robot_cfg: "config/robots/humanoid.yaml"
+
+# ──────────────────────────────────────
+# ROS2
+# ──────────────────────────────────────
+ros2:
+  enable_bridge: false
+  publish_joint_states: true
+  publish_clock: true
+  publish_tf: true
+
+# ──────────────────────────────────────
+# 路径
+# ──────────────────────────────────────
+paths:
+  scene_save: "robot/usd/humanoid_scene.usd"

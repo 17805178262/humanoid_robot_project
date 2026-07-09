@@ -1,0 +1,5 @@
+# 步态参数
+gait:
+  step_length: 0.3   # m
+  step_height: 0.08  # m
+  period: 0.6        # s

@@ -1,0 +1,5 @@
+# 机器人基本参数
+robot:
+  name: humanoid
+  urdf: robot.urdf
+  num_joints: 12

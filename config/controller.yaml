@@ -1,0 +1,6 @@
+# 控制器参数
+controller:
+  frequency: 1000   # Hz
+  pd:
+    kp: 100.0
+    kd: 5.0

@@ -1,0 +1,4 @@
+# 仿真参数
+simulation:
+  dt: 0.001          # s
+  gravity: -9.81     # m/s^2

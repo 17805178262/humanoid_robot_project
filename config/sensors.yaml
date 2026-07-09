@@ -1,0 +1,6 @@
+# 传感器参数
+sensors:
+  imu:
+    frequency: 400   # Hz
+  force_sensor:
+    frequency: 1000  # Hz

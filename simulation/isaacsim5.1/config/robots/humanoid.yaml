@@ -1,0 +1,77 @@
+# ──────────────────────────────────────
+# 机器人基础参数
+# ──────────────────────────────────────
+robot:
+  name: humanoid
+  urdf_path: robot/v3/urdf/v3.urdf
+  fix_base: true
+  drive_type: position
+  drive_strength: 1000.0
+  drive_damping: 100.0
+  position: [0.0, 0.0, 0.0]
+  orientation: [0.0, 0.0, 0.0]
+
+# ──────────────────────────────────────
+# 关节分组
+# ──────────────────────────────────────
+joint_groups:
+  body:
+    joint_names:
+      - downbody_joint
+      - middlebody_joint
+      - waist_joint
+      - chest_joint
+      - neck_joint
+      - head_joint
+    algorithm_names:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
+    kp: 300.0
+    kd: 80.0
+    home_position: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  left_arm:
+    joint_names:
+      - Larm_joint
+      - Larm_joint1
+      - Larm_joint2
+      - Larm_joint3
+      - Larm_joint4
+      - Larm_joint5
+      - Larm_joint6
+    algorithm_names:
+      - Larm_joint1
+      - Larm_joint2
+      - Larm_joint3
+      - Larm_joint4
+      - Larm_joint5
+      - Larm_joint6
+      - Larm_joint7
+    kp: 180.0
+    kd: 40.0
+    home_position: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  right_arm:
+    joint_names:
+      - Rarm_joint
+      - Rarm_joint1
+      - Rarm_joint2
+      - Rarm_joint3
+      - Rarm_joint4
+      - Rarm_joint5
+      - Rarm_joint6
+    algorithm_names:
+      - Rarm_joint1
+      - Rarm_joint2
+      - Rarm_joint3
+      - Rarm_joint4
+      - Rarm_joint5
+      - Rarm_joint6
+      - Rarm_joint7
+    kp: 180.0
+    kd: 40.0
+    home_position: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
