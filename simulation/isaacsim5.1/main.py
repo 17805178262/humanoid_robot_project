@@ -9,13 +9,28 @@ scripts/main.py — Isaac Sim 5.1 统一入口
 import os
 import sys
 from omegaconf import OmegaConf
+os.environ.setdefault("ROS_DISTRO", "humble")
+os.environ.setdefault("RMW_IMPLEMENTATION", "rmw_fastrtps_cpp")
+os.environ.setdefault("ROS_DOMAIN_ID", "0")
+ros2_lib = "/home/luoyang/isaacsim/exts/isaacsim.ros2.bridge/humble/lib"
+current_ld = os.environ.get("LD_LIBRARY_PATH", "")
+if ros2_lib not in current_ld:
+    os.environ["LD_LIBRARY_PATH"] = f"{ros2_lib}:{current_ld}"
 
 # ──────────────────────────────────────────────────────────────
 # 路径
 # ──────────────────────────────────────────────────────────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR   = os.path.dirname(SCRIPT_DIR)
-sys.path.insert(0, BASE_DIR)
+
+# simulation/isaacsim5.1
+BASE_DIR = SCRIPT_DIR
+
+# humanoid_robot_project
+PROJECT_ROOT = os.path.abspath(
+    os.path.join(BASE_DIR, "..", "..")
+)
+
+sys.path.insert(0, PROJECT_ROOT)
 
 # ──────────────────────────────────────────────────────────────
 # 1. 读取配置（必须在 SimulationApp 之前）
@@ -47,6 +62,7 @@ app_manager = AppManager(cfg)
 import omni.usd
 from core.world_manager import WorldManager
 from core.robot_loader  import RobotLoader
+from ros2_bridge.base_bridge import BaseBridge
 
 # ──────────────────────────────────────────────────────────────
 # 4. 创建世界
@@ -86,7 +102,19 @@ robot_loader.print_robot_info()
 world_manager.save_scene()
 
 # ──────────────────────────────────────────────────────────────
-# 9. 主循环
+# 9. 保存场景
+# ──────────────────────────────────────────────────────────────
+
+base_bridge = BaseBridge()
+if cfg.ros2.publish_clock:
+    base_bridge.clock_publisher()
+if cfg.ros2.publish_tf:
+    base_bridge.tf_publisher(target_prims='/world/hx_robot_v3')
+if cfg.ros2.publish_joint_states:
+    base_bridge.joint_state_publisher(target_prims='/world/hx_robot_v3')
+
+# ──────────────────────────────────────────────────────────────
+# 10. 主循环
 # ──────────────────────────────────────────────────────────────
 print("[Main] ✓ 仿真运行中... Ctrl+C 停止")
 print("=" * 60)

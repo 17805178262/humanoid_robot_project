@@ -48,11 +48,10 @@ robot_cfg: "config/robots/humanoid.yaml"
 # ROS2
 # ──────────────────────────────────────
 ros2:
-  enable_bridge: false
   publish_joint_states: true
   publish_clock: true
   publish_tf: true
-
+  
 # ──────────────────────────────────────
 # 路径
 # ──────────────────────────────────────
