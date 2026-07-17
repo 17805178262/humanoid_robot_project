@@ -1546,8 +1546,8 @@
 <!-- ROS2 Control硬件插件 -->
 <ros2_control name="HXRobotSystem" type="system">
   <hardware>
-    <!-- <plugin>gazebo_ros2_control/GazeboSystem</plugin> -->
-    <plugin>fake_components/GenericSystem</plugin>
+    <plugin>humanoid_hardware_interface/HumanoidSystem</plugin>
+    <param name="robot_yaml">/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/robot.yaml</param>
   </hardware>
   <!-- 把你所有revolute关节依次配置position指令+状态反馈 -->
   <joint name="downbody_joint">

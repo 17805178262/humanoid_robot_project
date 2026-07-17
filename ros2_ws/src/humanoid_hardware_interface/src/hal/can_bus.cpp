@@ -123,15 +123,15 @@ harmonic_Baudrate toBaudrate(int baudrate)
 const char* errStr(int ret)
 {
     switch (ret) {
-        case HARMONIC_SUCCESS:               return "SUCCESS";
-        case HARMONIC_FAILED_DEVICEDISABLED: return "DEVICE_DISABLED";
-        case HARMONIC_FAILED_OPENFAILED:     return "OPEN_FAILED";
-        case HARMONIC_FAILED_CANSEND:        return "CAN_SEND";
-        case HARMONIC_FAILED_CANRECEIVE:     return "CAN_RECEIVE";
-        case HARMONIC_FAILED_NoRespondR:     return "NO_RESPOND_READ";
-        case HARMONIC_FAILED_NoRespondW:     return "NO_RESPOND_WRITE";
-        case HARMONIC_FAILED_UNKNOWN:        return "UNKNOWN";
-        default:                             return "UNDEFINED";
+        case HARMONIC_SUCCESS:               return "成功";
+        case HARMONIC_FAILED_DEVICEDISABLED: return "设备已禁用";
+        case HARMONIC_FAILED_OPENFAILED:     return "打开失败";
+        case HARMONIC_FAILED_CANSEND:        return "can_发送";
+        case HARMONIC_FAILED_CANRECEIVE:     return "can_接收";
+        case HARMONIC_FAILED_NoRespondR:     return "未回应读";
+        case HARMONIC_FAILED_NoRespondW:     return "未回应写";
+        case HARMONIC_FAILED_UNKNOWN:        return "未知";
+        default:                             return "未定义";
     }
 }
 
@@ -143,8 +143,7 @@ const char* errStr(int ret)
  */
 bool isValidIndex(int idx)
 {
-    return (idx >= 0) &&
-           (static_cast<unsigned int>(idx) < kMaxDevices);
+    return (idx >= 0) && (static_cast<unsigned int>(idx) < kMaxDevices);
 }
 
 /**
@@ -162,6 +161,8 @@ bool isValidIndex(int idx)
  *   1. 通过 devIndex 在注册表里找到对应的回调
  *   2. 把厂商格式 harmonic_CanMsg 转成我们的 CanFrame
  *   3. 调用用户注册的回调函数
+ * 
+ * 主动接受电机发来消息的方法，所有消息都走这里
  *
  * 函数签名必须和厂商定义完全一致：
  *   typedef void (*harmonic_ReceiveDataCallBack)(

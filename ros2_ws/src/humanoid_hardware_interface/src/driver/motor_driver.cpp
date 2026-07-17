@@ -22,13 +22,20 @@ namespace driver {
 std::string motorStatusToString(MotorStatus status)
 {
     switch (status) {
-        case MotorStatus::UNINITIALIZED: return "UNINITIALIZED";
-        case MotorStatus::OFFLINE:       return "OFFLINE";
-        case MotorStatus::ONLINE:        return "ONLINE";
-        case MotorStatus::FAULT:         return "FAULT";
-        case MotorStatus::ENABLED:       return "ENABLED";
-        case MotorStatus::RUNNING:       return "RUNNING";
-        default:                         return "UNKNOWN";
+        case MotorStatus::UNINITIALIZED: 
+            return "UNINITIALIZED";
+        case MotorStatus::OFFLINE:       
+            return "OFFLINE";
+        case MotorStatus::ONLINE:        
+            return "ONLINE";
+        case MotorStatus::FAULT:         
+            return "FAULT";
+        case MotorStatus::ENABLED:       
+            return "ENABLED";
+        case MotorStatus::RUNNING:       
+            return "RUNNING";
+        default:                         
+            return "UNKNOWN";
     }
 }
 
@@ -55,8 +62,7 @@ MotorDriver::MotorDriver(const Config& config, hal::CanBus& bus)
 MotorDriver::~MotorDriver()
 {
     if (isEnabled()) {
-        std::cout << "[MotorDriver:" << config_.name << "] "
-                  << "析构时自动失能" << std::endl;
+        std::cout << "[MotorDriver:" << config_.name << "] " << "析构时自动失能" << std::endl;
         disable();
     }
 }
@@ -148,15 +154,14 @@ bool MotorDriver::enable()
     status_.store(MotorStatus::ENABLED);
 
     std::cout << "[MotorDriver:" << config_.name << "] "
-              << "使能完成 ✅" << std::endl;
+              << "使能完成" << std::endl;
 
     return true;
 }
 
 bool MotorDriver::disable()
 {
-    std::cout << "[MotorDriver:" << config_.name << "] "
-              << "失能电机 ..." << std::endl;
+    std::cout << "[MotorDriver:" << config_.name << "] " << "失能电机 ..." << std::endl;
 
     hal::CanFrame frame = protocol_.buildControlWordCmd(
         protocol::ControlWord::SHUTDOWN);
@@ -168,15 +173,13 @@ bool MotorDriver::disable()
         config_.sdo_timeout_ms);
 
     if (!ok) {
-        std::cerr << "[MotorDriver:" << config_.name << "] "
-                  << "失能失败" << std::endl;
+        std::cerr << "[MotorDriver:" << config_.name << "] " << "失能失败" << std::endl;
         return false;
     }
 
     status_.store(MotorStatus::ONLINE);
 
-    std::cout << "[MotorDriver:" << config_.name << "] "
-              << "失能完成" << std::endl;
+    std::cout << "[MotorDriver:" << config_.name << "] " << "失能完成" << std::endl;
     return true;
 }
 
@@ -504,11 +507,7 @@ void MotorDriver::onFrame(const hal::CanFrame& frame)
 // 内部 SDO 工具
 // ==========================================================================
 
-bool MotorDriver::sendSdoAndWait(const hal::CanFrame& frame,
-                                  uint16_t             expected_index,
-                                  uint8_t              expected_sub,
-                                  SdoReply&            out_reply,
-                                  int                  timeout_ms)
+bool MotorDriver::sendSdoAndWait(const hal::CanFrame& frame, uint16_t expected_index, uint8_t expected_sub, SdoReply& out_reply, int timeout_ms)
 {
     // 清空上次结果
     {

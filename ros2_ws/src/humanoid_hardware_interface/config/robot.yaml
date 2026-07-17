@@ -1,0 +1,30 @@
+# ==========================================================================
+# 整机硬件配置
+#
+# 这个文件定义：
+#   - 机器人名称
+#   - 有几条肢体（limb）
+#   - 每条肢体的配置文件路径
+#   - 每条肢体是否启用
+#
+# 加新肢体只需要在这里加一条
+# ==========================================================================
+
+robot_name: "hx_robot_v3"
+
+# 配置文件基础路径（相对于运行目录）
+config_base_path: "src/humanoid_hardware_interface/config"
+
+# 肢体列表
+limbs:
+  - name: "right_arm"
+    enabled: true
+    config_file: "right_arm.yaml"
+
+  - name: "left_arm"
+    enabled: false
+    config_file: "left_arm.yaml"
+
+  - name: "body"
+    enabled: false
+    config_file: "body.yaml"

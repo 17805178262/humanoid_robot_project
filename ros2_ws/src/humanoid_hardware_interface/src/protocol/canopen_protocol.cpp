@@ -28,8 +28,7 @@ CanopenProtocol::CanopenProtocol(const Config& config)
 // ==========================================================================
 // parseFrame - 解析收到的 CAN 帧
 // ==========================================================================
-bool CanopenProtocol::parseFrame(const hal::CanFrame& frame,
-                                  MotorFeedback&        feedback) const
+bool CanopenProtocol::parseFrame(const hal::CanFrame& frame, MotorFeedback& feedback) const
 {
     // ------------------------------------------------------------------
     // TPDO1：位置 + 速度
@@ -114,8 +113,7 @@ hal::CanFrame CanopenProtocol::buildPositionCmd(double position_rad) const
 // ==========================================================================
 // buildSdoReadCmd - 构造 SDO 读请求帧
 // ==========================================================================
-hal::CanFrame CanopenProtocol::buildSdoReadCmd(uint16_t index,
-                                                uint8_t  sub) const
+hal::CanFrame CanopenProtocol::buildSdoReadCmd(uint16_t index, uint8_t sub) const
 {
     hal::CanFrame frame;
     frame.id      = cob_sdo_req_;         // 0x600 + node_id
@@ -190,8 +188,7 @@ hal::CanFrame CanopenProtocol::buildNmtCmd(uint8_t command) const
 // ==========================================================================
 // buildTpdoConfigSeq - 构造 TPDO 配置帧序列
 // ==========================================================================
-std::vector<hal::CanFrame> CanopenProtocol::buildTpdoConfigSeq(
-    int interval_ms) const
+std::vector<hal::CanFrame> CanopenProtocol::buildTpdoConfigSeq(int interval_ms) const
 {
     std::vector<hal::CanFrame> seq;
 
@@ -269,13 +266,9 @@ std::vector<hal::CanFrame> CanopenProtocol::buildTpdoConfigSeq(
 }
 
 // ==========================================================================
-// buildIpModeConfigSeq - 构造 IP 插补模式配置帧序列
-// ==========================================================================
-// ==========================================================================
 // buildIpModeConfigSeq - 构造完整 IP 插补模式配置帧序列
 // ==========================================================================
-std::vector<hal::CanFrame> CanopenProtocol::buildIpModeConfigSeq(
-    int period_ms) const
+std::vector<hal::CanFrame> CanopenProtocol::buildIpModeConfigSeq(int period_ms) const
 {
     std::vector<hal::CanFrame> seq;
 
@@ -371,9 +364,7 @@ double CanopenProtocol::pulseToRad(int32_t pulse) const
 // SDO 帧构造内部函数
 // ==========================================================================
 
-hal::CanFrame CanopenProtocol::buildSdoWrite1(uint16_t index,
-                                               uint8_t  sub,
-                                               uint8_t  value) const
+hal::CanFrame CanopenProtocol::buildSdoWrite1(uint16_t index, uint8_t  sub, uint8_t  value) const
 {
     hal::CanFrame frame;
     frame.id      = cob_sdo_req_;          // 0x600 + node_id
@@ -389,9 +380,7 @@ hal::CanFrame CanopenProtocol::buildSdoWrite1(uint16_t index,
     return frame;
 }
 
-hal::CanFrame CanopenProtocol::buildSdoWrite2(uint16_t index,
-                                               uint8_t  sub,
-                                               uint16_t value) const
+hal::CanFrame CanopenProtocol::buildSdoWrite2(uint16_t index, uint8_t  sub, uint16_t value) const
 {
     hal::CanFrame frame;
     frame.id      = cob_sdo_req_;
@@ -407,9 +396,7 @@ hal::CanFrame CanopenProtocol::buildSdoWrite2(uint16_t index,
     return frame;
 }
 
-hal::CanFrame CanopenProtocol::buildSdoWrite4(uint16_t index,
-                                               uint8_t  sub,
-                                               uint32_t value) const
+hal::CanFrame CanopenProtocol::buildSdoWrite4(uint16_t index, uint8_t  sub, uint32_t value) const
 {
     hal::CanFrame frame;
     frame.id      = cob_sdo_req_;

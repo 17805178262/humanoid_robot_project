@@ -1,6 +1,7 @@
 /**
  * @file    limb_controller.cpp
- * @brief   肢体级控制器
+ * @brief   肢体级控制器（实现）
+ * @details 第二版：集成 SafetyChecker
  */
 
 #include "humanoid_hardware_interface/limb/limb_controller.hpp"
@@ -18,16 +19,65 @@ namespace limb {
 // 构造 / 析构
 // ==========================================================================
 LimbController::LimbController(const Config& config)
-: config_(config)
+    : config_(config)
 {
     std::cout << "[LimbController:" << config_.limb_name
-            << "] 创建完成，电机数=" << config_.motors.size()
-            << std::endl;
+              << "] 创建完成，电机数=" << config_.motors.size()
+              << std::endl;
 }
 
 LimbController::~LimbController()
 {
     shutdown();
+}
+
+// ==========================================================================
+// buildSafetyChecker
+// ==========================================================================
+void LimbController::buildSafetyChecker()
+{
+    // 从 MotorDriver::Config 自动提取关节名和安全参数
+    // 这样安全层的限位和驱动层的限位是同一套
+
+    std::vector<std::string> joint_names;
+    std::vector<safety::JointSafetyConfig> joint_safety_configs;
+
+    joint_names.reserve(config_.motors.size());
+    joint_safety_configs.reserve(config_.motors.size());
+
+    for (const auto& mcfg : config_.motors) {
+        joint_names.push_back(mcfg.name);
+
+        safety::JointSafetyConfig sc;
+        sc.pos_limit_min     = mcfg.pos_limit_min;
+        sc.pos_limit_max     = mcfg.pos_limit_max;
+        sc.pos_limit_margin  = 0.05;         // 接近限位 0.05 rad 时警告
+        sc.max_velocity      = 5.0;          // 默认速度上限
+        sc.max_torque        = 800;          // 默认力矩上限
+        sc.max_position_error = 0.5;         // 默认跟踪误差上限
+
+        joint_safety_configs.push_back(sc);
+    }
+
+    safety_checker_ = std::make_unique<safety::SafetyChecker>(
+        joint_names,
+        joint_safety_configs,
+        config_.safety_config);
+
+    // 注册安全事件回调：打印到 stderr
+    safety_checker_->setEventCallback(
+        [this](const safety::SafetyCheckResult& result)
+        {
+            std::cerr << "[LimbController:" << config_.limb_name
+                      << "] ⚠️ 安全事件: "
+                      << safety::safetyEventToString(result.event)
+                      << " 关节=" << result.joint_name
+                      << " 原因=" << result.message
+                      << std::endl;
+        });
+
+    std::cout << "[LimbController:" << config_.limb_name
+              << "] SafetyChecker 已创建" << std::endl;
 }
 
 // ==========================================================================
@@ -37,36 +87,30 @@ bool LimbController::init()
 {
     if (initialized_.load()) {
         std::cout << "[LimbController:" << config_.limb_name
-                << "] 已经初始化过了" << std::endl;
+                  << "] 已经初始化过了" << std::endl;
         return true;
     }
 
     std::cout << "[LimbController:" << config_.limb_name
               << "] 初始化开始..." << std::endl;
 
-    // ------------------------------------------------------------------
-    // 1. Bringup CAN
-    // ------------------------------------------------------------------
+    // 1. Bringup
     auto br = bringup_.prepare(config_.can_config);
     if (!br.success) {
         std::cerr << "[LimbController:" << config_.limb_name
-                << "] Bringup 失败: " << br.message << std::endl;
+                  << "] Bringup 失败: " << br.message << std::endl;
         return false;
     }
 
-    // ------------------------------------------------------------------
     // 2. 创建 CanBus
-    // ------------------------------------------------------------------
     hal::CanBus::Config bus_cfg;
     bus_cfg.device_index = config_.can_device_index;
-    bus_cfg.baudrate     = config_.can_config.bitrate / 1000; // 1000000 -> 1000
+    bus_cfg.baudrate     = config_.can_config.bitrate / 1000;
     bus_cfg.name         = config_.limb_name;
 
     bus_ = std::make_unique<hal::CanBus>(bus_cfg);
 
-    // ------------------------------------------------------------------
-    // 3. 创建所有 MotorDriver
-    // ------------------------------------------------------------------
+    // 3. 创建 MotorDrivers
     drivers_.clear();
     drivers_.reserve(config_.motors.size());
 
@@ -75,9 +119,7 @@ bool LimbController::init()
             std::make_unique<driver::MotorDriver>(mcfg, *bus_));
     }
 
-    // ------------------------------------------------------------------
-    // 4. 注册总线回调 → 分发给所有 MotorDriver
-    // ------------------------------------------------------------------
+    // 4. 注册回调
     bus_->setRecvCb([this](const hal::CanFrame& frame)
     {
         for (auto& d : drivers_) {
@@ -85,9 +127,7 @@ bool LimbController::init()
         }
     });
 
-    // ------------------------------------------------------------------
     // 5. 打开总线
-    // ------------------------------------------------------------------
     if (!bus_->open()) {
         std::cerr << "[LimbController:" << config_.limb_name
                   << "] CanBus::open() 失败" << std::endl;
@@ -103,10 +143,16 @@ bool LimbController::init()
     std::this_thread::sleep_for(
         std::chrono::milliseconds(config_.bus_warmup_ms));
 
+    // 6. 创建 SafetyChecker（从 MotorDriver::Config 自动复用限位）
+    buildSafetyChecker();
+
+    // 7. 初始化命令位置记录
+    last_cmd_positions_.resize(drivers_.size(), 0.0);
+
     initialized_.store(true);
 
     std::cout << "[LimbController:" << config_.limb_name
-              << "] 初始化完成" << std::endl;
+              << "] 初始化完成 ✅" << std::endl;
     return true;
 }
 
@@ -122,16 +168,15 @@ void LimbController::shutdown()
     std::cout << "[LimbController:" << config_.limb_name
               << "] 关闭开始..." << std::endl;
 
-    // 先失能所有电机
     disableAll();
 
-    // 再关闭总线
     if (bus_) {
         bus_->close();
         bus_.reset();
     }
 
     drivers_.clear();
+    safety_checker_.reset();
 
     initialized_.store(false);
 
@@ -144,11 +189,7 @@ void LimbController::shutdown()
 // ==========================================================================
 bool LimbController::pingAll()
 {
-    if (!initialized_.load()) {
-        std::cerr << "[LimbController:" << config_.limb_name
-                  << "] pingAll 失败：未初始化" << std::endl;
-        return false;
-    }
+    if (!initialized_.load()) return false;
 
     std::cout << "[LimbController:" << config_.limb_name
               << "] ping 所有电机..." << std::endl;
@@ -158,9 +199,7 @@ bool LimbController::pingAll()
         bool ok = d->ping();
         std::cout << "  " << d->getName() << ": "
                   << (ok ? "ONLINE" : "OFFLINE") << std::endl;
-        if (!ok) {
-            all_ok = false;
-        }
+        if (!ok) all_ok = false;
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
 
@@ -169,14 +208,15 @@ bool LimbController::pingAll()
 
 bool LimbController::clearFaultAll()
 {
-    if (!initialized_.load()) {
-        std::cerr << "[LimbController:" << config_.limb_name
-                  << "] clearFaultAll 失败：未初始化" << std::endl;
-        return false;
-    }
+    if (!initialized_.load()) return false;
 
     std::cout << "[LimbController:" << config_.limb_name
               << "] 清除所有电机故障..." << std::endl;
+
+    // 同时重置急停状态
+    if (safety_checker_ && safety_checker_->isEmergencyStopped()) {
+        safety_checker_->resetEmergencyStop();
+    }
 
     for (auto& d : drivers_) {
         if (!d->clearFault()) {
@@ -191,11 +231,7 @@ bool LimbController::clearFaultAll()
 
 bool LimbController::configIpModeAll(int period_ms)
 {
-    if (!initialized_.load()) {
-        std::cerr << "[LimbController:" << config_.limb_name
-                  << "] configIpModeAll 失败：未初始化" << std::endl;
-        return false;
-    }
+    if (!initialized_.load()) return false;
 
     std::cout << "[LimbController:" << config_.limb_name
               << "] 配置所有电机为 IP 模式..." << std::endl;
@@ -212,9 +248,12 @@ bool LimbController::configIpModeAll(int period_ms)
 
 bool LimbController::enableAll()
 {
-    if (!initialized_.load()) {
+    if (!initialized_.load()) return false;
+
+    // 急停状态下不允许使能
+    if (safety_checker_ && safety_checker_->isEmergencyStopped()) {
         std::cerr << "[LimbController:" << config_.limb_name
-                  << "] enableAll 失败：未初始化" << std::endl;
+                  << "] enableAll 失败：处于急停状态" << std::endl;
         return false;
     }
 
@@ -234,15 +273,12 @@ bool LimbController::enableAll()
 
 bool LimbController::disableAll()
 {
-    if (!initialized_.load()) {
-        return true; // 没初始化不用失能
-    }
+    if (!initialized_.load()) return true;
 
     bool all_ok = true;
     for (auto& d : drivers_) {
         if (d->isEnabled()) {
             if (!d->disable()) {
-                std::cerr << "  disable 失败: " << d->getName() << std::endl;
                 all_ok = false;
             }
         }
@@ -255,11 +291,7 @@ bool LimbController::disableAll()
 // ==========================================================================
 bool LimbController::readAllPositions(std::vector<double>& positions)
 {
-    if (!initialized_.load()) {
-        std::cerr << "[LimbController:" << config_.limb_name
-                  << "] readAllPositions 失败：未初始化" << std::endl;
-        return false;
-    }
+    if (!initialized_.load()) return false;
 
     positions.clear();
     positions.resize(drivers_.size(), 0.0);
@@ -277,6 +309,11 @@ bool LimbController::readAllPositions(std::vector<double>& positions)
 
 bool LimbController::anyFault() const
 {
+    // 急停也算 fault 状态
+    if (safety_checker_ && safety_checker_->isEmergencyStopped()) {
+        return true;
+    }
+
     for (const auto& d : drivers_) {
         if (d->getStatus() == driver::MotorStatus::FAULT) {
             return true;
@@ -289,12 +326,17 @@ void LimbController::printDiagnostics()
 {
     if (!initialized_.load()) {
         std::cout << "[LimbController:" << config_.limb_name
-                  << "] 未初始化，无法打印诊断" << std::endl;
+                  << "] 未初始化" << std::endl;
         return;
     }
 
     std::cout << "\n[LimbController:" << config_.limb_name
               << "] 诊断信息：" << std::endl;
+
+    // 急停状态提示
+    if (safety_checker_ && safety_checker_->isEmergencyStopped()) {
+        std::cout << "  ⚠️ 当前处于急停状态" << std::endl;
+    }
 
     for (auto& d : drivers_) {
         uint16_t sw   = 0;
@@ -311,40 +353,24 @@ void LimbController::printDiagnostics()
 
         std::cout << "  [" << d->getName() << "] "
                   << "status=";
-        if (ok_sw) {
-            std::cout << "0x" << std::hex << sw << std::dec;
-        } else {
-            std::cout << "READ_FAIL";
-        }
+        if (ok_sw)   std::cout << "0x" << std::hex << sw << std::dec;
+        else         std::cout << "READ_FAIL";
 
         std::cout << " err=";
-        if (ok_err) {
-            std::cout << "0x" << std::hex << err << std::dec;
-        } else {
-            std::cout << "READ_FAIL";
-        }
+        if (ok_err)  std::cout << "0x" << std::hex << err << std::dec;
+        else         std::cout << "READ_FAIL";
 
         std::cout << " mode=";
-        if (ok_mode) {
-            std::cout << static_cast<int>(mode);
-        } else {
-            std::cout << "READ_FAIL";
-        }
+        if (ok_mode) std::cout << static_cast<int>(mode);
+        else         std::cout << "READ_FAIL";
 
         std::cout << " pos=";
-        if (ok_pos) {
-            std::cout << std::fixed << std::setprecision(6)
-                      << pos << "rad";
-        } else {
-            std::cout << "READ_FAIL";
-        }
+        if (ok_pos)  std::cout << std::fixed << std::setprecision(6) << pos << "rad";
+        else         std::cout << "READ_FAIL";
 
         std::cout << " tau=";
-        if (ok_tau) {
-            std::cout << tau;
-        } else {
-            std::cout << "READ_FAIL";
-        }
+        if (ok_tau)  std::cout << tau;
+        else         std::cout << "READ_FAIL";
 
         std::cout << " driver_status="
                   << driver::motorStatusToString(d->getStatus())
@@ -362,11 +388,13 @@ bool LimbController::holdCurrentPositionAll(int hold_ms)
         return false;
     }
 
-    std::cout << "[LimbController:" << config_.limb_name
-              << "] 保持当前位置 " << hold_ms << " ms..." << std::endl;
+    // 更新命令位置记录
+    last_cmd_positions_ = current_pos;
+
+    std::cout << "[LimbController:" << config_.limb_name << "] 保持当前位置 " << hold_ms << " ms..." << std::endl;
 
     for (int t = 0; t < hold_ms; t += config_.control_period_ms) {
-        if (!sendAllPositions(current_pos)) {
+        if (!safeSendAllPositions(current_pos)) {
             std::cerr << "[LimbController:" << config_.limb_name
                       << "] holdCurrentPositionAll 发送失败" << std::endl;
             printDiagnostics();
@@ -375,8 +403,7 @@ bool LimbController::holdCurrentPositionAll(int hold_ms)
 
         if (t % 100 == 0 && anyFault()) {
             std::cerr << "[LimbController:" << config_.limb_name
-                      << "] holdCurrentPositionAll 检测到 FAULT"
-                      << std::endl;
+                      << "] holdCurrentPositionAll 检测到 FAULT" << std::endl;
             printDiagnostics();
             return false;
         }
@@ -388,7 +415,9 @@ bool LimbController::holdCurrentPositionAll(int hold_ms)
     return true;
 }
 
-bool LimbController::moveAll(const std::vector<double>& target_positions, int move_ms){
+bool LimbController::moveAll(const std::vector<double>& target_positions,
+                             int move_ms)
+{
     if (!checkVectorSize(target_positions, "target_positions")) {
         return false;
     }
@@ -398,11 +427,21 @@ bool LimbController::moveAll(const std::vector<double>& target_positions, int mo
         return false;
     }
 
-    // 先把目标夹紧到软限位内
     std::vector<double> safe_targets = clampToLimits(target_positions);
 
+    // 先做整体安全检查
+    if (safety_checker_) {
+        auto result = safety_checker_->checkAllPositionCommands(safe_targets);
+        if (!result.safe) {
+            std::cerr << "[LimbController:" << config_.limb_name
+                      << "] moveAll 安全检查失败: " << result.message
+                      << std::endl;
+            return false;
+        }
+    }
+
     std::cout << "[LimbController:" << config_.limb_name
-            << "] 插值运动，时长 " << move_ms << " ms..." << std::endl;
+              << "] 插值运动，时长 " << move_ms << " ms..." << std::endl;
 
     for (int t = 0; t <= move_ms; t += config_.control_period_ms) {
         if (anyFault()) {
@@ -421,7 +460,7 @@ bool LimbController::moveAll(const std::vector<double>& target_positions, int mo
                    + alpha * (safe_targets[i] - start_positions[i]);
         }
 
-        if (!sendAllPositions(cmd)) {
+        if (!safeSendAllPositions(cmd)) {
             std::cerr << "[LimbController:" << config_.limb_name
                       << "] moveAll 发送失败" << std::endl;
             printDiagnostics();
@@ -435,7 +474,9 @@ bool LimbController::moveAll(const std::vector<double>& target_positions, int mo
     return true;
 }
 
-bool LimbController::moveByOffsetAll(const std::vector<double>& offsets, int move_ms){
+bool LimbController::moveByOffsetAll(const std::vector<double>& offsets,
+                                     int move_ms)
+{
     if (!checkVectorSize(offsets, "offsets")) {
         return false;
     }
@@ -456,6 +497,38 @@ bool LimbController::moveByOffsetAll(const std::vector<double>& offsets, int mov
 }
 
 // ==========================================================================
+// 急停接口
+// ==========================================================================
+void LimbController::emergencyStop(const std::string& reason)
+{
+    std::cerr << "[LimbController:" << config_.limb_name
+              << "] ⚠️ 急停触发: " << reason << std::endl;
+
+    // 设置安全检查器急停状态
+    if (safety_checker_) {
+        safety_checker_->triggerEmergencyStop(reason);
+    }
+
+    // 立即失能所有电机
+    disableAll();
+}
+
+bool LimbController::isEmergencyStopped() const
+{
+    if (safety_checker_) {
+        return safety_checker_->isEmergencyStopped();
+    }
+    return false;
+}
+
+void LimbController::resetEmergencyStop()
+{
+    if (safety_checker_) {
+        safety_checker_->resetEmergencyStop();
+    }
+}
+
+// ==========================================================================
 // 基本信息
 // ==========================================================================
 driver::MotorDriver* LimbController::getMotor(std::size_t index)
@@ -469,14 +542,28 @@ driver::MotorDriver* LimbController::getMotor(std::size_t index)
 // ==========================================================================
 // 内部辅助函数
 // ==========================================================================
-bool LimbController::sendAllPositions(const std::vector<double>& positions)
+
+bool LimbController::safeSendAllPositions(const std::vector<double>& positions)
 {
     if (!checkVectorSize(positions, "positions")) {
         return false;
     }
 
-    bool all_ok = true;
+    // 1. 位置命令安全检查
+    if (safety_checker_) {
+        auto result = safety_checker_->checkAllPositionCommands(positions);
+        if (!result.safe) {
+            std::cerr << "[LimbController:" << config_.limb_name
+                      << "] 安全检查拒绝: " << result.message
+                      << std::endl;
+            // 触发急停
+            emergencyStop("位置命令不安全: " + result.message);
+            return false;
+        }
+    }
 
+    // 2. 发送命令
+    bool all_ok = true;
     for (std::size_t i = 0; i < drivers_.size(); ++i) {
         if (!drivers_[i]->sendPosition(positions[i])) {
             std::cerr << "[LimbController:" << config_.limb_name
@@ -485,6 +572,9 @@ bool LimbController::sendAllPositions(const std::vector<double>& positions)
             all_ok = false;
         }
     }
+
+    // 3. 更新命令位置记录（用于反馈时的跟踪误差检查）
+    last_cmd_positions_ = positions;
 
     return all_ok;
 }

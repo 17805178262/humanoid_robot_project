@@ -100,8 +100,7 @@ int main(int argc, char* argv[])
 
     std::atomic<int> recv_count{0};
 
-    bus.setRecvCb([&recv_count](
-        const humanoid_hardware_interface::hal::CanFrame& frame)
+    bus.setRecvCb([&recv_count](const humanoid_hardware_interface::hal::CanFrame& frame)
     {
         int count = recv_count.fetch_add(1) + 1;
 

@@ -177,14 +177,12 @@ private:
      * @return true 成功收到匹配响应
      * @return false 超时、发送失败或收到 abort
      */
-    bool sendSdoAndWait(const hal::CanFrame& frame, uint16_t expected_index, 
-                        uint8_t expected_sub, SdoReply& out_reply,int timeout_ms);
+    bool sendSdoAndWait(const hal::CanFrame& frame, uint16_t expected_index, uint8_t expected_sub, SdoReply& out_reply,int timeout_ms);
 
     /**
      * @brief 发送 SDO 写命令并等待确认（0x60）
      */
-    bool sendSdoWriteAndWaitAck(const hal::CanFrame& frame, uint16_t expected_index, 
-                        uint8_t expected_sub, int timeout_ms);
+    bool sendSdoWriteAndWaitAck(const hal::CanFrame& frame, uint16_t expected_index, uint8_t expected_sub, int timeout_ms);
 
     /**
      * @brief 读取 1 字节无符号对象

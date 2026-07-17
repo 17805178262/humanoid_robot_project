@@ -62,7 +62,7 @@ public:
     ~CanopenProtocol() = default;
 
     // ------------------------------------------------------------------
-    // 解析方向：CAN帧 → 电机数据
+    // 解析方向：电机发来的CAN帧 → 电机信息
     // ------------------------------------------------------------------
 
     /**
@@ -79,11 +79,10 @@ public:
      *   0x700+node_id → 心跳  → 解析节点状态
      *   其他          → 返回 false
      */
-    bool parseFrame(const hal::CanFrame& frame,
-                    MotorFeedback&        feedback) const;
+    bool parseFrame(const hal::CanFrame& frame, MotorFeedback& feedback) const;
 
     // ------------------------------------------------------------------
-    // 构造方向：电机数据 → CAN帧
+    // 构造方向：给电机的控制信息 → CAN帧发送给电机
     // ------------------------------------------------------------------
 
     /**
@@ -213,9 +212,7 @@ private:
      * @param value   要写入的值（16位）
      * @return 构造好的 SDO 帧
      */
-    hal::CanFrame buildSdoWrite2(uint16_t index,
-                                  uint8_t  sub,
-                                  uint16_t value) const;
+    hal::CanFrame buildSdoWrite2(uint16_t index, uint8_t sub, uint16_t value) const;
 
     /**
      * @brief 构造 SDO 写入帧（写4字节）
@@ -225,9 +222,7 @@ private:
      * @param value   要写入的值（32位）
      * @return 构造好的 SDO 帧
      */
-    hal::CanFrame buildSdoWrite4(uint16_t index,
-                                  uint8_t  sub,
-                                  uint32_t value) const;
+    hal::CanFrame buildSdoWrite4(uint16_t index, uint8_t sub, uint32_t value) const;
 
     /**
      * @brief 构造 SDO 写入帧（写1字节）
@@ -237,9 +232,7 @@ private:
      * @param value   要写入的值（8位）
      * @return 构造好的 SDO 帧
      */
-    hal::CanFrame buildSdoWrite1(uint16_t index,
-                                  uint8_t  sub,
-                                  uint8_t  value) const;
+    hal::CanFrame buildSdoWrite1(uint16_t index,uint8_t sub, uint8_t value) const;
 
     /**
      * @brief 从字节数组中解包 int32（小端序）
