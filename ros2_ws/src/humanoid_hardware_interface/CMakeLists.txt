@@ -42,6 +42,8 @@ find_package(rclcpp_lifecycle REQUIRED)
 find_package(hardware_interface REQUIRED)
 find_package(controller_manager REQUIRED)
 find_package(pluginlib REQUIRED)
+find_package(humanoid_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
 
 # --------------------------------------------------------------------------
 # 头文件目录
@@ -135,6 +137,22 @@ target_link_libraries(protocol_lib PUBLIC
 )
 
 # --------------------------------------------------------------------------
+# Safety 层（挪到 Driver 层之前）
+# --------------------------------------------------------------------------
+add_library(safety_lib STATIC
+  src/safety/safety_checker.cpp
+)
+
+target_include_directories(safety_lib PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+
+target_link_libraries(safety_lib PUBLIC
+  protocol_lib
+)
+
+# --------------------------------------------------------------------------
 # Driver 层
 # --------------------------------------------------------------------------
 add_library(driver_lib STATIC
@@ -149,22 +167,7 @@ target_include_directories(driver_lib PUBLIC
 target_link_libraries(driver_lib PUBLIC
   protocol_lib
   hal_lib
-)
-
-# --------------------------------------------------------------------------
-# Safety 层
-# --------------------------------------------------------------------------
-add_library(safety_lib STATIC
-  src/safety/safety_checker.cpp
-)
-
-target_include_directories(safety_lib PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>
-)
-
-target_link_libraries(safety_lib PUBLIC
-  protocol_lib
+  safety_lib    # ← 新增
 )
 
 # --------------------------------------------------------------------------
@@ -205,7 +208,6 @@ target_link_libraries(robot_lib PUBLIC
   limb_lib
   yaml-cpp
 )
-
 # --------------------------------------------------------------------------
 # ros2_control 硬件接口插件
 # --------------------------------------------------------------------------
@@ -230,6 +232,8 @@ ament_target_dependencies(humanoid_system_plugin
   hardware_interface
   controller_manager
   pluginlib
+  humanoid_msgs
+  std_srvs
 )
 
 pluginlib_export_plugin_description_file(
@@ -342,6 +346,24 @@ target_link_libraries(test_robot_hardware
 )
 set_target_properties(test_robot_hardware PROPERTIES ${RPATH_PROP})
 
+
+# 力控独立测试
+add_executable(test_torque_control
+  test/test_torque_control.cpp
+)
+
+target_link_libraries(test_torque_control
+  driver_lib
+  bringup_lib
+  safety_lib
+  protocol_lib
+  hal_lib
+)
+
+set_target_properties(test_torque_control PROPERTIES
+  ${RPATH_PROP}
+)
+
 # --------------------------------------------------------------------------
 # 安装
 # --------------------------------------------------------------------------
@@ -402,6 +424,7 @@ install(
     test_right_arm
     test_limb_controller
     test_robot_hardware
+    test_torque_control
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}

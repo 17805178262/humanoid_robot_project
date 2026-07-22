@@ -164,6 +164,32 @@ std::vector<hal::CanFrame> CanopenProtocol::buildEnableSeq() const
     return seq;
 }
 
+
+// ==========================================================================
+// buildSetOperateModeCmd - 设置操作模式
+// ==========================================================================
+hal::CanFrame CanopenProtocol::buildSetOperateModeCmd(int8_t mode) const
+{
+    // 操作模式写入对象字典 0x6060，子索引 0x00，1 字节
+    return buildSdoWrite1(
+        ObjDict::OPERATE_MODE,
+        0x00,
+        static_cast<uint8_t>(mode));
+}
+
+// ==========================================================================
+// buildSetTargetTorqueCmd - 设置目标力矩
+// ==========================================================================
+hal::CanFrame CanopenProtocol::buildSetTargetTorqueCmd(int16_t torque) const
+{
+    // 目标力矩写入对象字典 0x6071，子索引 0x00，2 字节
+    // uint16_t 重新解释 int16_t 的位模式，用于 SDO 传输
+    return buildSdoWrite2(
+        ObjDict::TARGET_TORQUE,
+        0x00,
+        static_cast<uint16_t>(torque));
+}
+
 // ==========================================================================
 // buildClearErrorCmd - 构造清除错误帧
 // ==========================================================================

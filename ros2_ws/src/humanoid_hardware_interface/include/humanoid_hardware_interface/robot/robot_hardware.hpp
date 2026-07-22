@@ -31,6 +31,8 @@
 #include <vector>
 #include <memory>
 #include <unordered_map>
+#include <atomic>
+#include <mutex>
 
 namespace humanoid_hardware_interface {
 namespace robot {
@@ -185,6 +187,75 @@ public:
      */
     std::size_t getEnabledLimbCount() const;
 
+
+    /**
+     * @brief 每个控制周期检查整机健康状态
+     *
+     * 内部检查顺序：
+     *   1. 通信超时
+     *   2. 反馈安全（速度/力矩/误差/error_code）
+     *   3. 驱动故障 / 局部急停
+     *
+     * 如果发现问题，自动触发 emergencyStopAll()
+     *
+     * @return true 健康
+     * @return false 不健康（已触发急停）
+     */
+    bool checkHealthAndTriggerIfFault();
+
+
+    /**
+     * @brief 触发全局急停
+     *
+     * 级联调用所有 limb 的 emergencyStop()
+     * 所有电机立即失能
+     *
+     * @param reason 急停原因
+     */
+    void emergencyStopAll(const std::string& reason);
+
+
+    /**
+     * @brief 是否处于全局急停状态
+     */
+    bool isEmergencyStopped() const;
+
+
+    /**
+     * @brief 复位全局急停
+     *
+     * 需要人工确认后调用
+     * 复位后仍需重新 enableAll() 才能恢复运动
+     */
+    bool resetEmergencyStop();
+
+
+    /**
+     * @brief 获取最近一次全局急停原因
+     */
+    std::string getLastEmergencyReason() const;
+
+    /**
+     * @brief 获取全局急停累计次数
+     */
+    uint64_t getEmergencyStopCount() const;
+
+
+        /**
+     * @brief 获取最近一次故障所在的 limb 名
+     */
+    std::string getLastFaultLimb() const;
+
+    /**
+     * @brief 获取最近一次故障所在的关节名
+     */
+    std::string getLastFaultJoint() const;
+
+    /**
+     * @brief 获取最近一次故障原因
+     */
+    std::string getLastFaultReason() const;
+
 private:
     std::string robot_name_;
 
@@ -195,6 +266,23 @@ private:
     std::unordered_map<std::string, std::size_t> name_to_index_;
 
     bool config_loaded_ {false};
+
+
+    // 全局急停状态
+    std::atomic<bool> global_e_stop_ {false};
+
+    /// 最近一次全局急停原因
+    mutable std::mutex emergency_info_mtx_;
+    std::string last_emergency_reason_;
+
+    /// 全局急停累计次数
+    std::atomic<uint64_t> emergency_stop_count_ {0};
+
+    /// 最近一次故障来源信息（整机级）
+    /// 和 emergency_info_mtx_ 共用同一把锁
+    std::string last_fault_limb_;
+    std::string last_fault_joint_;
+    std::string last_fault_reason_;
 };
 
 } // namespace robot

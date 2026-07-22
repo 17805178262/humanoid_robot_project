@@ -1,0 +1,76 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from humanoid_msgs/msg/MotorStatus.msg
+// generated code does not contain a copyright notice
+
+
+module humanoid_msgs {
+  module msg {
+    module MotorStatus_Constants {
+      const uint8 DRIVER_UNINITIALIZED = 0;
+      const uint8 DRIVER_OFFLINE = 1;
+      const uint8 DRIVER_ONLINE = 2;
+      const uint8 DRIVER_FAULT = 3;
+      const uint8 DRIVER_ENABLED = 4;
+      const uint8 DRIVER_RUNNING = 5;
+    };
+    @verbatim (language="comment", text=
+      "电机驱动状态枚举")
+    struct MotorStatus {
+      @verbatim (language="comment", text=
+        "基本信息" "\n"
+        "关节名称，如 \"right_shoulder_pitch\"")
+      string joint_name;
+
+      @verbatim (language="comment", text=
+        "CANopen 节点ID")
+      uint8 node_id;
+
+      @verbatim (language="comment", text=
+        "驱动状态（见上面枚举）")
+      uint8 driver_status;
+
+      @verbatim (language="comment", text=
+        "实时反馈" "\n"
+        "当前位置（弧度）")
+      double position;
+
+      @verbatim (language="comment", text=
+        "当前速度（弧度/秒）")
+      double velocity;
+
+      @verbatim (language="comment", text=
+        "当前力矩（额定千分之一）")
+      double effort;
+
+      @verbatim (language="comment", text=
+        "故障信息" "\n"
+        "错误码（0=无错误）")
+      uint16 error_code;
+
+      @verbatim (language="comment", text=
+        "错误码的可读描述")
+      string error_message;
+
+      @verbatim (language="comment", text=
+        "通信状态" "\n"
+        "是否收到过 TPDO 数据")
+      boolean tpdo_received;
+
+      @verbatim (language="comment", text=
+        "位置命令发送成功次数")
+      uint64 send_success_count;
+
+      @verbatim (language="comment", text=
+        "位置命令发送失败次数")
+      uint64 send_fail_count;
+
+      @verbatim (language="comment", text=
+        "最近一次位置命令发送是否成功")
+      boolean last_send_ok;
+
+      @verbatim (language="comment", text=
+        "最近一次发送失败原因")
+      string last_send_error_message;
+    };
+  };
+};

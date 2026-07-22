@@ -128,6 +128,28 @@ public:
      */
     hal::CanFrame buildControlWordCmd(uint16_t control_word) const;
 
+
+    /**
+     * @brief 构造设置操作模式的 SDO 写入帧（对象字典 0x6060）
+     *
+     * @param mode 操作模式值（见 OperateMode 命名空间）
+     *             常用值：
+     *               OperateMode::PROFILE_TORQUE      = 4
+     *               OperateMode::INTERPOLATED_POS    = 7
+     * @return 构造好的 SDO 写入帧
+     */
+    hal::CanFrame buildSetOperateModeCmd(int8_t mode) const;
+
+    /**
+     * @brief 构造设置目标力矩的 SDO 写入帧（对象字典 0x6071）
+     *
+     * @param torque 目标力矩（额定力矩千分之一，有符号）
+     *               正值正向，负值反向
+     *               例如：100 = 额定 10%，-200 = 额定 -20%
+     * @return 构造好的 SDO 写入帧
+     */
+    hal::CanFrame buildSetTargetTorqueCmd(int16_t torque) const;
+
     /**
      * @brief 构造使能电机的帧序列
      *

@@ -1,0 +1,68 @@
+[0.053s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description
+[0.173s] -- The C compiler identification is GNU 11.4.0
+[0.299s] -- The CXX compiler identification is GNU 11.4.0
+[0.317s] -- Detecting C compiler ABI info
+[0.475s] -- Detecting C compiler ABI info - done
+[0.492s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.492s] -- Detecting C compile features
+[0.493s] -- Detecting C compile features - done
+[0.499s] -- Detecting CXX compiler ABI info
+[0.664s] -- Detecting CXX compiler ABI info - done
+[0.679s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.680s] -- Detecting CXX compile features
+[0.681s] -- Detecting CXX compile features - done
+[0.685s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.045s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.411s] -- Configuring done
+[1.418s] -- Generating done
+[1.421s] -- Build files have been written to: /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description
+[1.440s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description
+[1.441s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description -- -j8 -l8
+[1.515s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description -- -j8 -l8
+[1.535s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description
+[1.576s] -- Install configuration: ""
+[1.576s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/launch
+[1.576s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/launch/description.launch.py
+[1.576s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/urdf
+[1.579s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/urdf/only_arm.urdf
+[1.579s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/urdf/v3.urdf
+[1.580s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes
+[1.580s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link2.STL
+[1.580s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link6.STL
+[1.580s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link2.STL
+[1.580s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/neck_link.STL
+[1.580s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link5.STL
+[1.581s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link6.STL
+[1.582s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/waist_link.STL
+[1.582s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link1.STL
+[1.582s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link3.STL
+[1.582s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link5.STL
+[1.582s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link1.STL
+[1.582s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link4.STL
+[1.583s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link3.STL
+[1.584s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link.STL
+[1.584s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/right_wheel_Link.STL
+[1.585s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/head_link.STL
+[1.609s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/base_link.STL
+[1.614s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Larm_link4.STL
+[1.620s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/left_wheel_link.STL
+[1.621s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/middlebody_link.STL
+[1.624s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/Rarm_link.STL
+[1.625s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/chest_link.STL
+[1.635s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/meshes/downbody_Link.STL
+[1.641s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/ament_index/resource_index/package_run_dependencies/humanoid_description
+[1.641s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/ament_index/resource_index/parent_prefix_path/humanoid_description
+[1.641s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/environment/ament_prefix_path.sh
+[1.641s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/environment/ament_prefix_path.dsv
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/environment/path.sh
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/environment/path.dsv
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/local_setup.bash
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/local_setup.sh
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/local_setup.zsh
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/local_setup.dsv
+[1.642s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.dsv
+[1.643s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/ament_index/resource_index/packages/humanoid_description
+[1.643s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/cmake/humanoid_descriptionConfig.cmake
+[1.643s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/cmake/humanoid_descriptionConfig-version.cmake
+[1.643s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.xml
+[1.664s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description

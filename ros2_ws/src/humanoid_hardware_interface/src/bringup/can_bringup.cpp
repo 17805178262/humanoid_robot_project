@@ -36,7 +36,7 @@ BringupResult CanBringup::prepare(const CanInterfaceConfig& config)
     if (!fileExists(config.tty_device)) {
         result.success = false;
         result.message = "设备不存在: " + config.tty_device +
-                         "，请检查 USB-CAN 是否插入，udev 规则是否正确";
+                         "，请检查 USB-CAN 是否插入,udev 规则是否正确";
         std::cerr << "[CanBringup] " << result.message << std::endl;
         return result;
     }

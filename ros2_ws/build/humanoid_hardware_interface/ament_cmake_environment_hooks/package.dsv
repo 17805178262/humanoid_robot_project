@@ -1,0 +1,4 @@
+source;share/humanoid_hardware_interface/local_setup.bash
+source;share/humanoid_hardware_interface/local_setup.dsv
+source;share/humanoid_hardware_interface/local_setup.sh
+source;share/humanoid_hardware_interface/local_setup.zsh

@@ -1,0 +1,9 @@
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/uninstall.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/humanoid_perception_uninstall.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/test.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/edit_cache.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/rebuild_cache.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/list_install_components.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/install.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/install/local.dir
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception/CMakeFiles/install/strip.dir

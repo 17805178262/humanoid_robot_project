@@ -65,7 +65,7 @@ struct CanInterfaceConfig
  */
 struct BringupResult
 {
-    bool        success {false};  // 是否成功
+    bool success {false};          // 是否成功
     std::string message;          // 描述信息（成功或失败原因）
 };
 

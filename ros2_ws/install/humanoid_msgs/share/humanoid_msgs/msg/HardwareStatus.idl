@@ -1,0 +1,66 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from humanoid_msgs/msg/HardwareStatus.msg
+// generated code does not contain a copyright notice
+
+#include "humanoid_msgs/msg/LimbStatus.idl"
+#include "std_msgs/msg/Header.idl"
+
+module humanoid_msgs {
+  module msg {
+    module HardwareStatus_Constants {
+      const uint8 SYSTEM_UNINITIALIZED = 0;
+      const uint8 SYSTEM_OK = 1;
+      const uint8 SYSTEM_DEGRADED = 2;
+      const uint8 SYSTEM_EMERGENCY_STOP = 3;
+      const uint8 SYSTEM_FAULT = 4;
+    };
+    @verbatim (language="comment", text=
+      "整机系统状态枚举")
+    struct HardwareStatus {
+      @verbatim (language="comment", text=
+        "消息头")
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "整机状态")
+      string robot_name;
+
+      uint8 system_status;
+
+      boolean is_emergency_stopped;
+
+      string emergency_reason;
+
+      @verbatim (language="comment", text=
+        "全局急停累计次数")
+      uint64 emergency_stop_count;
+
+      @verbatim (language="comment", text=
+        "----------------------------------------------------------" "\n"
+        "最近一次故障来源（整机级汇总）" "\n"
+        "----------------------------------------------------------" "\n"
+        "最近一次故障所在的 limb 名")
+      string last_fault_limb;
+
+      @verbatim (language="comment", text=
+        "最近一次故障所在的关节名")
+      string last_fault_joint;
+
+      @verbatim (language="comment", text=
+        "最近一次故障原因")
+      string last_fault_reason;
+
+      @verbatim (language="comment", text=
+        "每条肢体的状态")
+      sequence<humanoid_msgs::msg::LimbStatus> limbs;
+
+      @verbatim (language="comment", text=
+        "统计信息")
+      uint32 total_joints;
+
+      uint32 enabled_joints;
+
+      uint32 fault_joints;
+    };
+  };
+};

@@ -1,0 +1,294 @@
+[0.056s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs
+[0.170s] -- The C compiler identification is GNU 11.4.0
+[0.295s] -- The CXX compiler identification is GNU 11.4.0
+[0.315s] -- Detecting C compiler ABI info
+[0.460s] -- Detecting C compiler ABI info - done
+[0.475s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.479s] -- Detecting C compile features
+[0.480s] -- Detecting C compile features - done
+[0.486s] -- Detecting CXX compiler ABI info
+[0.648s] -- Detecting CXX compiler ABI info - done
+[0.664s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.665s] -- Detecting CXX compile features
+[0.666s] -- Detecting CXX compile features - done
+[0.672s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.030s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.236s] -- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[1.246s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.262s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.339s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.415s] -- Found std_msgs: 4.9.1 (/opt/ros/humble/share/std_msgs/cmake)
+[2.084s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[2.557s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[3.178s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.229s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[3.236s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[3.302s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[3.302s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[3.303s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[3.303s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[3.350s] -- Found PythonExtra: .so  
+[3.643s] -- Configuring done
+[3.722s] -- Generating done
+[3.745s] -- Build files have been written to: /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs
+[3.763s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs
+[3.768s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs -- -j8 -l8
+[3.843s] [  2%] [34m[1mGenerating C code for ROS interfaces[0m
+[3.862s] [  4%] [34m[1mGenerating Rust code for ROS interfaces[0m
+[3.862s] [  6%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[3.880s] [  6%] Built target ament_cmake_python_copy_humanoid_msgs
+[4.367s] running egg_info
+[4.368s] creating humanoid_msgs.egg-info
+[4.368s] writing humanoid_msgs.egg-info/PKG-INFO
+[4.368s] writing dependency_links to humanoid_msgs.egg-info/dependency_links.txt
+[4.369s] writing top-level names to humanoid_msgs.egg-info/top_level.txt
+[4.369s] writing manifest file 'humanoid_msgs.egg-info/SOURCES.txt'
+[4.373s] reading manifest file 'humanoid_msgs.egg-info/SOURCES.txt'
+[4.374s] writing manifest file 'humanoid_msgs.egg-info/SOURCES.txt'
+[4.443s] [  6%] Built target ament_cmake_python_build_humanoid_msgs_egg
+[5.173s] [  6%] Built target humanoid_msgs__rs
+[5.343s] [  8%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_generator_c.dir/rosidl_generator_c/humanoid_msgs/msg/detail/motor_status__functions.c.o[0m
+[5.358s] [ 12%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_generator_c.dir/rosidl_generator_c/humanoid_msgs/msg/detail/limb_status__functions.c.o[0m
+[5.359s] [ 12%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_generator_c.dir/rosidl_generator_c/humanoid_msgs/msg/detail/hardware_status__functions.c.o[0m
+[5.362s] [ 12%] Built target humanoid_msgs__cpp
+[5.382s] [ 18%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[5.382s] [ 18%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[5.382s] [ 18%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[5.474s] [ 20%] [32m[1mLinking C shared library libhumanoid_msgs__rosidl_generator_c.so[0m
+[5.543s] [ 20%] Built target humanoid_msgs__rosidl_generator_c
+[5.562s] [ 27%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[5.562s] [ 27%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[5.563s] [ 27%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[6.733s] [ 33%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/humanoid_msgs/msg/limb_status__type_support.cpp.o[0m
+[6.733s] [ 33%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/humanoid_msgs/msg/hardware_status__type_support.cpp.o[0m
+[6.734s] [ 33%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/humanoid_msgs/msg/motor_status__type_support.cpp.o[0m
+[6.886s] [ 35%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/humanoid_msgs/msg/detail/motor_status__type_support.cpp.o[0m
+[6.941s] [ 37%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/humanoid_msgs/msg/detail/dds_fastrtps/motor_status__type_support.cpp.o[0m
+[6.945s] [ 39%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/humanoid_msgs/msg/motor_status__type_support.cpp.o[0m
+[7.012s] [ 41%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/humanoid_msgs/msg/limb_status__type_support.cpp.o[0m
+[7.076s] [ 43%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/humanoid_msgs/msg/detail/motor_status__type_support.c.o[0m
+[7.078s] [ 45%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/humanoid_msgs/msg/hardware_status__type_support.cpp.o[0m
+[7.113s] [ 47%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/humanoid_msgs/msg/detail/motor_status__type_support_c.cpp.o[0m
+[7.163s] [ 50%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/humanoid_msgs/msg/detail/limb_status__type_support.c.o[0m
+[7.190s] [ 52%] [32m[1mLinking CXX shared library libhumanoid_msgs__rosidl_typesupport_c.so[0m
+[7.246s] [ 54%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/humanoid_msgs/msg/detail/hardware_status__type_support.c.o[0m
+[7.274s] [ 54%] Built target humanoid_msgs__rosidl_typesupport_c
+[7.292s] [ 56%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/humanoid_msgs/msg/detail/limb_status__type_support_c.cpp.o[0m
+[7.334s] [ 58%] [32m[1mLinking C shared library libhumanoid_msgs__rosidl_typesupport_introspection_c.so[0m
+[7.371s] [ 60%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/humanoid_msgs/msg/detail/hardware_status__type_support_c.cpp.o[0m
+[7.398s] [ 60%] Built target humanoid_msgs__rosidl_typesupport_introspection_c
+[7.413s] [ 62%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/humanoid_msgs/msg/detail/limb_status__type_support.cpp.o[0m
+[7.424s] [ 64%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/humanoid_msgs/msg/detail/dds_fastrtps/limb_status__type_support.cpp.o[0m
+[7.525s] [ 66%] [32m[1mLinking CXX shared library libhumanoid_msgs__rosidl_typesupport_cpp.so[0m
+[7.624s] [ 66%] Built target humanoid_msgs__rosidl_typesupport_cpp
+[7.646s] [ 68%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/humanoid_msgs/msg/detail/hardware_status__type_support.cpp.o[0m
+[7.775s] [ 70%] [32mBuilding CXX object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/humanoid_msgs/msg/detail/dds_fastrtps/hardware_status__type_support.cpp.o[0m
+[8.206s] [ 72%] [32m[1mLinking CXX shared library libhumanoid_msgs__rosidl_typesupport_fastrtps_c.so[0m
+[8.365s] [ 72%] Built target humanoid_msgs__rosidl_typesupport_fastrtps_c
+[8.735s] [ 75%] [32m[1mLinking CXX shared library libhumanoid_msgs__rosidl_typesupport_introspection_cpp.so[0m
+[8.826s] [ 77%] [32m[1mLinking CXX shared library libhumanoid_msgs__rosidl_typesupport_fastrtps_cpp.so[0m
+[8.883s] [ 77%] Built target humanoid_msgs__rosidl_typesupport_introspection_cpp
+[8.979s] [ 77%] Built target humanoid_msgs__rosidl_typesupport_fastrtps_cpp
+[9.018s] [ 77%] Built target humanoid_msgs
+[9.055s] [ 79%] [34m[1mGenerating Python code for ROS interfaces[0m
+[11.552s] [ 79%] Built target humanoid_msgs__py
+[11.590s] [ 85%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_generator_py.dir/rosidl_generator_py/humanoid_msgs/msg/_motor_status_s.c.o[0m
+[11.590s] [ 85%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_generator_py.dir/rosidl_generator_py/humanoid_msgs/msg/_limb_status_s.c.o[0m
+[11.590s] [ 85%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_generator_py.dir/rosidl_generator_py/humanoid_msgs/msg/_hardware_status_s.c.o[0m
+[11.834s] [ 87%] [32m[1mLinking C shared library rosidl_generator_py/humanoid_msgs/libhumanoid_msgs__rosidl_generator_py.so[0m
+[11.910s] [ 87%] Built target humanoid_msgs__rosidl_generator_py
+[11.948s] [ 93%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/humanoid_msgs/_humanoid_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[11.948s] [ 93%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/humanoid_msgs/_humanoid_msgs_s.ep.rosidl_typesupport_c.c.o[0m
+[11.948s] [ 93%] [32mBuilding C object CMakeFiles/humanoid_msgs__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/humanoid_msgs/_humanoid_msgs_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[12.157s] [100%] [32m[1mLinking C shared library rosidl_generator_py/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so[0m
+[12.158s] [100%] [32m[1mLinking C shared library rosidl_generator_py/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so[0m
+[12.158s] [100%] [32m[1mLinking C shared library rosidl_generator_py/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so[0m
+[12.231s] [100%] Built target humanoid_msgs__rosidl_typesupport_c__pyext
+[12.231s] [100%] Built target humanoid_msgs__rosidl_typesupport_introspection_c__pyext
+[12.231s] [100%] Built target humanoid_msgs__rosidl_typesupport_fastrtps_c__pyext
+[12.258s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs -- -j8 -l8
+[12.264s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs
+[12.278s] -- Install configuration: ""
+[12.278s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/ament_index/resource_index/rosidl_interfaces/humanoid_msgs
+[12.279s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs
+[12.279s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg
+[12.279s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/limb_status.h
+[12.279s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/motor_status.h
+[12.279s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/rosidl_generator_c__visibility_control.h
+[12.280s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail
+[12.280s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__functions.c
+[12.280s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__struct.h
+[12.280s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__functions.h
+[12.280s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__struct.h
+[12.281s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__type_support.h
+[12.281s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__functions.h
+[12.281s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__functions.c
+[12.282s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__type_support.h
+[12.282s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__struct.h
+[12.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__functions.c
+[12.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__type_support.h
+[12.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__functions.h
+[12.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/hardware_status.h
+[12.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/library_path.sh
+[12.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/library_path.dsv
+[12.284s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_generator_c.so
+[12.284s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_generator_c.so" to ""
+[12.285s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs
+[12.285s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg
+[12.285s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[12.285s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail
+[12.285s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__rosidl_typesupport_fastrtps_c.h
+[12.286s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__rosidl_typesupport_fastrtps_c.h
+[12.286s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__rosidl_typesupport_fastrtps_c.h
+[12.286s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_fastrtps_c.so
+[12.286s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+[12.287s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs
+[12.287s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg
+[12.287s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[12.287s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail
+[12.287s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__rosidl_typesupport_introspection_c.h
+[12.287s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__rosidl_typesupport_introspection_c.h
+[12.288s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__type_support.c
+[12.288s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__type_support.c
+[12.288s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__type_support.c
+[12.288s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__rosidl_typesupport_introspection_c.h
+[12.288s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_introspection_c.so
+[12.289s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_introspection_c.so" to ""
+[12.289s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_c.so
+[12.290s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_c.so" to ""
+[12.290s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs
+[12.290s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg
+[12.290s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[12.290s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail
+[12.290s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__traits.hpp
+[12.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__traits.hpp
+[12.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__struct.hpp
+[12.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__struct.hpp
+[12.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__builder.hpp
+[12.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__struct.hpp
+[12.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__type_support.hpp
+[12.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__traits.hpp
+[12.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__type_support.hpp
+[12.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__type_support.hpp
+[12.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__builder.hpp
+[12.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__builder.hpp
+[12.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/limb_status.hpp
+[12.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/hardware_status.hpp
+[12.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/motor_status.hpp
+[12.293s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs
+[12.294s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg
+[12.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[12.294s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail
+[12.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/dds_fastrtps
+[12.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__rosidl_typesupport_fastrtps_cpp.hpp
+[12.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__rosidl_typesupport_fastrtps_cpp.hpp
+[12.295s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__rosidl_typesupport_fastrtps_cpp.hpp
+[12.295s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_fastrtps_cpp.so
+[12.296s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+[12.296s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs
+[12.296s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg
+[12.296s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail
+[12.296s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__rosidl_typesupport_introspection_cpp.hpp
+[12.296s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__type_support.cpp
+[12.296s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/limb_status__type_support.cpp
+[12.297s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__rosidl_typesupport_introspection_cpp.hpp
+[12.297s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/motor_status__type_support.cpp
+[12.297s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/include/humanoid_msgs/humanoid_msgs/msg/detail/hardware_status__rosidl_typesupport_introspection_cpp.hpp
+[12.297s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_introspection_cpp.so
+[12.298s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+[12.298s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_cpp.so
+[12.299s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_typesupport_cpp.so" to ""
+[12.299s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/pythonpath.sh
+[12.299s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/pythonpath.dsv
+[12.299s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs-0.1.0-py3.10.egg-info
+[12.300s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs-0.1.0-py3.10.egg-info/PKG-INFO
+[12.300s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs-0.1.0-py3.10.egg-info/dependency_links.txt
+[12.300s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs-0.1.0-py3.10.egg-info/SOURCES.txt
+[12.300s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs-0.1.0-py3.10.egg-info/top_level.txt
+[12.301s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs
+[12.301s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[12.301s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/libhumanoid_msgs__rosidl_generator_py.so
+[12.301s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/_humanoid_msgs_s.ep.rosidl_typesupport_c.c
+[12.302s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/_humanoid_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[12.302s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[12.302s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg
+[12.302s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_hardware_status.py
+[12.303s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_hardware_status_s.c
+[12.303s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_motor_status_s.c
+[12.303s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_motor_status.py
+[12.303s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_limb_status_s.c
+[12.303s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/__init__.py
+[12.304s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_limb_status.py
+[12.304s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/_humanoid_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[12.304s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/__init__.py
+[12.304s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[12.379s] Listing '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs'...
+[12.379s] Compiling '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/__init__.py'...
+[12.379s] Listing '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg'...
+[12.380s] Compiling '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/__init__.py'...
+[12.380s] Compiling '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_hardware_status.py'...
+[12.380s] Compiling '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_limb_status.py'...
+[12.380s] Compiling '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/msg/_motor_status.py'...
+[12.390s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[12.391s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so" to ""
+[12.391s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[12.391s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so" to ""
+[12.392s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[12.393s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/local/lib/python3.10/dist-packages/humanoid_msgs/humanoid_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so" to ""
+[12.393s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_generator_py.so
+[12.393s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/libhumanoid_msgs__rosidl_generator_py.so" to ""
+[12.394s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/ament_index/resource_index/rust_packages/humanoid_msgs
+[12.394s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust
+[12.394s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/Cargo.toml
+[12.395s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/src
+[12.395s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/src/msg.rs
+[12.395s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/src/lib.rs
+[12.396s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/src/msg
+[12.396s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/src/msg/rmw.rs
+[12.396s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/rust/build.rs
+[12.396s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/msg/MotorStatus.idl
+[12.397s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/msg/LimbStatus.idl
+[12.397s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/msg/HardwareStatus.idl
+[12.397s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/msg/MotorStatus.msg
+[12.398s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/msg/LimbStatus.msg
+[12.398s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/msg/HardwareStatus.msg
+[12.398s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/ament_index/resource_index/package_run_dependencies/humanoid_msgs
+[12.399s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/ament_index/resource_index/parent_prefix_path/humanoid_msgs
+[12.399s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/ament_prefix_path.sh
+[12.399s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/ament_prefix_path.dsv
+[12.399s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/path.sh
+[12.400s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/environment/path.dsv
+[12.400s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/local_setup.bash
+[12.400s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/local_setup.sh
+[12.401s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/local_setup.zsh
+[12.401s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/local_setup.dsv
+[12.401s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.dsv
+[12.402s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/ament_index/resource_index/packages/humanoid_msgs
+[12.402s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_generator_cExport.cmake
+[12.402s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_generator_cExport-noconfig.cmake
+[12.402s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[12.403s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[12.403s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_introspection_cExport.cmake
+[12.403s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[12.404s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_cExport.cmake
+[12.404s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[12.404s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_generator_cppExport.cmake
+[12.405s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[12.405s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[12.405s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[12.405s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[12.406s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_cppExport.cmake
+[12.406s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[12.406s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_generator_pyExport.cmake
+[12.407s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/export_humanoid_msgs__rosidl_generator_pyExport-noconfig.cmake
+[12.407s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/rosidl_cmake-extras.cmake
+[12.407s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[12.407s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[12.408s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[12.408s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[12.408s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[12.408s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[12.409s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgsConfig.cmake
+[12.409s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake/humanoid_msgsConfig-version.cmake
+[12.409s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.xml
+[12.415s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs

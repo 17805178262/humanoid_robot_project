@@ -3,7 +3,7 @@ IsaacSim Extension Utils
 
 负责:
 - 获取ExtensionManager
-- 启用Extension（带等待机制）
+- 启用Extension带等待机制
 - 禁用Extension
 - 查询Extension状态
 """

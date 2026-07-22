@@ -330,5 +330,162 @@ std::size_t RobotHardware::getEnabledLimbCount() const
     return count;
 }
 
+// ==========================================================================
+// checkHealthAndTriggerIfFault
+// ==========================================================================
+bool RobotHardware::checkHealthAndTriggerIfFault()
+{
+    if (global_e_stop_.load()) {
+        return false;
+    }
+
+    for (auto& entry : limb_entries_) {
+        if (!entry.enabled || !entry.controller) {
+            continue;
+        }
+
+        // 1. 通信超时
+        if (entry.controller->hasCommunicationTimeout()) {
+            emergencyStopAll(
+                "Limb [" + entry.name + "] 通信超时");
+            return false;
+        }
+
+        // 2. 反馈安全（速度/力矩/误差/error_code）
+        if (!entry.controller->checkFeedbackSafety()) {
+            emergencyStopAll(
+                "Limb [" + entry.name + "] 反馈安全检查失败");
+            return false;
+        }
+
+        // 3. 驱动故障 / 局部急停
+        if (entry.controller->anyFault()) {
+            emergencyStopAll(
+                "Limb [" + entry.name + "] 检测到驱动故障或局部急停");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// ==========================================================================
+// emergencyStopAll
+// ==========================================================================
+void RobotHardware::emergencyStopAll(const std::string& reason)
+{
+    if (!global_e_stop_.exchange(true)) {
+        emergency_stop_count_.fetch_add(1);
+
+        {
+            std::lock_guard<std::mutex> lock(emergency_info_mtx_);
+            last_emergency_reason_ = reason;
+
+            // 尝试从各 limb 收集最近一次失败来源
+            last_fault_limb_.clear();
+            last_fault_joint_.clear();
+            last_fault_reason_.clear();
+
+            for (auto& entry : limb_entries_) {
+                if (!entry.enabled || !entry.controller) {
+                    continue;
+                }
+
+                std::string failed_joint =
+                    entry.controller->getLastFailedJoint();
+
+                if (!failed_joint.empty()) {
+                    last_fault_limb_   = entry.name;
+                    last_fault_joint_  = failed_joint;
+                    last_fault_reason_ =
+                        entry.controller->getLastFailureReason();
+                    break;
+                }
+            }
+        }
+    }
+
+    std::cerr << "\n"
+              << "全局急停触发\n"
+              << "原因: " << reason << "\n"
+              << std::endl;
+
+    for (auto& entry : limb_entries_) {
+        if (entry.enabled && entry.controller) {
+            entry.controller->emergencyStop(reason);
+        }
+    }
+
+    std::cout << "[RobotHardware] 所有电机已失能，等待人工复位。" << std::endl;
+}
+
+// ==========================================================================
+// isEmergencyStopped
+// ==========================================================================
+bool RobotHardware::isEmergencyStopped() const
+{
+    return global_e_stop_.load();
+}
+
+// ==========================================================================
+// resetEmergencyStop
+// ==========================================================================
+bool RobotHardware::resetEmergencyStop()
+{
+    std::cout << "[RobotHardware] 开始复位全局急停..." << std::endl;
+
+    // 1. 复位每条 limb 的局部急停状态
+    for (auto& entry : limb_entries_) {
+        if (entry.enabled && entry.controller) {
+            entry.controller->resetEmergencyStop();
+        }
+    }
+
+    // 2. 清除所有电机的硬件错误
+    if (!clearFaultAll()) {
+        std::cerr << "[RobotHardware] 复位失败：clearFaultAll() 未通过"
+                  << std::endl;
+        return false;
+    }
+
+    // 3. 清除全局急停标志
+    global_e_stop_.store(false);
+
+    std::cout << "[RobotHardware] 全局急停已复位。\n"
+              << "  → 需要重新调用 enableAll() 才能恢复运动"
+              << std::endl;
+
+    return true;
+}
+
+std::string RobotHardware::getLastEmergencyReason() const
+{
+    std::lock_guard<std::mutex> lock(emergency_info_mtx_);
+    return last_emergency_reason_;
+}
+
+uint64_t RobotHardware::getEmergencyStopCount() const
+{
+    return emergency_stop_count_.load();
+}
+
+std::string RobotHardware::getLastFaultLimb() const
+{
+    std::lock_guard<std::mutex> lock(emergency_info_mtx_);
+    return last_fault_limb_;
+}
+
+std::string RobotHardware::getLastFaultJoint() const
+{
+    std::lock_guard<std::mutex> lock(emergency_info_mtx_);
+    return last_fault_joint_;
+}
+
+std::string RobotHardware::getLastFaultReason() const
+{
+    std::lock_guard<std::mutex> lock(emergency_info_mtx_);
+    return last_fault_reason_;
+}
+
 } // namespace robot
 } // namespace humanoid_hardware_interface

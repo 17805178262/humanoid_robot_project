@@ -22,7 +22,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -31,7 +31,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -46,7 +46,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link1.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link1.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -55,7 +55,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link1.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link1.STL" />
       </geometry>
     </collision>
   </link>
@@ -70,7 +70,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link2.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link2.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -79,7 +79,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link2.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link2.STL" />
       </geometry>
     </collision>
   </link>
@@ -94,7 +94,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link3.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link3.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -103,7 +103,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link3.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link3.STL" />
       </geometry>
     </collision>
   </link>
@@ -118,7 +118,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link4.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link4.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -127,7 +127,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link4.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link4.STL" />
       </geometry>
     </collision>
   </link>
@@ -142,7 +142,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link5.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link5.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -151,7 +151,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link5.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link5.STL" />
       </geometry>
     </collision>
   </link>
@@ -166,7 +166,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link6.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link6.STL" />
       </geometry>
       <material name="">
         <color rgba="0.823529411764706 0.823529411764706 1 1" />
@@ -175,7 +175,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/luoyang/Desktop/humanoid_robot_project/ros2_ws/humanoid_description/meshes/Rarm_link6.STL" />
+        <mesh filename="package://humanoid_description/meshes/Rarm_link6.STL" />
       </geometry>
     </collision>
   </link>

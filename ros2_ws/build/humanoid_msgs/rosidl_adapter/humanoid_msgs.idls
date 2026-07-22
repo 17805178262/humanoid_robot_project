@@ -1,0 +1,3 @@
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs/rosidl_adapter/humanoid_msgs:msg/MotorStatus.idl
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs/rosidl_adapter/humanoid_msgs:msg/LimbStatus.idl
+/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs/rosidl_adapter/humanoid_msgs:msg/HardwareStatus.idl

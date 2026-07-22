@@ -1,0 +1,15 @@
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/ament_index/resource_index/package_run_dependencies/humanoid_perception
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/ament_index/resource_index/parent_prefix_path/humanoid_perception
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/environment/ament_prefix_path.sh
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/environment/ament_prefix_path.dsv
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/environment/path.sh
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/environment/path.dsv
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/local_setup.bash
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/local_setup.sh
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/local_setup.zsh
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/local_setup.dsv
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.dsv
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/ament_index/resource_index/packages/humanoid_perception
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/cmake/humanoid_perceptionConfig.cmake
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/cmake/humanoid_perceptionConfig-version.cmake
+/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.xml

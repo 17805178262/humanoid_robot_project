@@ -1,23 +1,26 @@
 """
 hardware.launch.py
 
-启动 humanoid_hardware_interface 完整 ros2_control 链路
+纯硬件版启动文件：
+只启动 humanoid_hardware_interface 的 ros2_control 链路，
+不负责 TF / robot_description 话题发布。
 
-包含：
+本 launch 只包含：
+  1. controller_manager（ros2_control_node，加载真实硬件插件）
+  2. joint_state_broadcaster
+  3. right_arm_controller
+
+不包含：
   - robot_state_publisher
-  - controller_manager（加载真实硬件插件）
-  - joint_state_broadcaster
-  - right_arm_controller
+  - /tf
+  - /tf_static
+  - /robot_description topic
 
-注意：
-  需要 sudo 才能运行（CAN bringup 需要 root 权限）
-  运行方式：
-    source install/setup.bash
-    sudo -E env PATH=$PATH \
-      LD_LIBRARY_PATH=$LD_LIBRARY_PATH \
-      AMENT_PREFIX_PATH=$AMENT_PREFIX_PATH \
-      PYTHONPATH=$PYTHONPATH \
-      ros2 launch humanoid_hardware_interface hardware.launch.py
+说明：
+  - controller_manager 仍然需要 robot_description 参数，
+    因为 ros2_control 需要从 URDF 中解析 <ros2_control> 标签
+  - 但这里只是“内部传参”，不会主动发布 /robot_description topic
+  - /tf /tf_static /robot_description 应由 humanoid_description 模块单独负责
 """
 
 import os
@@ -34,31 +37,30 @@ def generate_launch_description():
     # 路径解析
     # ------------------------------------------------------------------
 
-    # 包路径
-    hw_share    = get_package_share_directory('humanoid_hardware_interface')
-    desc_share  = get_package_share_directory('humanoid_description')
+    hw_share = get_package_share_directory('humanoid_hardware_interface')
+    desc_share = get_package_share_directory('humanoid_description')
 
-    # URDF 文件
+    # 机器人 URDF（这里只加载右臂）
     urdf_path = os.path.join(desc_share, 'urdf', 'only_arm.urdf')
 
-    # robot.yaml 路径（安装后的路径）
-    robot_yaml_path = os.path.join(
-        hw_share, 'config', 'robot.yaml')
+    # robot.yaml：给 HumanoidSystem 使用
+    robot_yaml_path = os.path.join(hw_share, 'config', 'robot.yaml')
 
-    # 控制器配置
-    controllers_yaml_path = os.path.join(hw_share, 'config', 'ros2_controllers.yaml')
-    
-    # 右臂控制器配置
-    right_arm_controller_yaml_path = os.path.join(hw_share, 'config', 'right_arm_controller.yaml')
+    # controller_manager 配置
+    controllers_yaml_path = os.path.join(
+        hw_share, 'config', 'controller', 'ros2_controllers.yaml')
+
+    # right_arm_controller 参数
+    right_arm_controller_yaml_path = os.path.join(
+        hw_share, 'config', 'controller', 'right_arm_controller.yaml')
 
     # ------------------------------------------------------------------
-    # 读取 URDF 并动态替换插件
+    # 读取 URDF，并动态注入真实硬件插件参数
     # ------------------------------------------------------------------
 
     with open(urdf_path, 'r') as f:
         urdf_content = f.read()
 
-    # 把 fake 插件换成真实硬件插件
     urdf_content = urdf_content.replace(
         '<plugin>humanoid_hardware_interface/HumanoidSystem</plugin>',
         (
@@ -67,24 +69,19 @@ def generate_launch_description():
         )
     )
 
+    # 注意：
+    # 这里仍然要把 URDF 内容作为 robot_description 参数传给 ros2_control_node，
+    # 否则 controller_manager 无法解析 <ros2_control> 标签。
     robot_description = {'robot_description': urdf_content}
 
     # ------------------------------------------------------------------
-    # 节点定义
+    # 1. controller_manager（ros2_control_node）
+    #
+    # 职责：
+    #   - 加载 HumanoidSystem 硬件插件
+    #   - 管理 controller 生命周期
+    #   - 驱动 read()/write() 周期
     # ------------------------------------------------------------------
-
-    # 1. robot_state_publisher
-    #    负责根据 URDF + /joint_states 发布 /tf
-    robot_state_publisher = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        name='robot_state_publisher',
-        output='both',
-        parameters=[robot_description],
-    )
-
-    # 2. controller_manager
-    #    负责加载硬件接口插件 + 管理所有控制器
     controller_manager = Node(
         package='controller_manager',
         executable='ros2_control_node',
@@ -96,9 +93,17 @@ def generate_launch_description():
         ],
     )
 
-    # 3. joint_state_broadcaster
-    #    延迟 3 秒启动（等待硬件初始化完成）
-    #    负责把关节状态发布到 /joint_states
+    # ------------------------------------------------------------------
+    # 2. joint_state_broadcaster spawner
+    #
+    # 作用：
+    #   - 把 state interface 广播成 /joint_states /dynamic_joint_states
+    #
+    # 注意：
+    #   本模块虽然不发 /tf，
+    #   但仍然建议保留 /joint_states，
+    #   这样上层或 description 模块中的 robot_state_publisher 可以复用。
+    # ------------------------------------------------------------------
     joint_state_broadcaster_spawner = TimerAction(
         period=3.0,
         actions=[
@@ -115,46 +120,37 @@ def generate_launch_description():
         ],
     )
 
-    # 4. right_arm_controller
-    #    延迟 5 秒启动（等待 joint_state_broadcaster 就绪）
-    #    负责接收轨迹命令并控制右臂关节
-    # right_arm_controller_spawner = TimerAction(
-    #     period=5.0,
-    #     actions=[
-    #         Node(
-    #             package='controller_manager',
-    #             executable='spawner',
-    #             name='right_arm_controller_spawner',
-    #             arguments=[
-    #                 'right_arm_controller',
-    #                 '--controller-manager', '/controller_manager',
-    #                 '--param-file', right_arm_controller_yaml_path,
-    #             ],
-    #             output='both',
-    #         ),
-    #     ],
-    # )
-
+    # ------------------------------------------------------------------
+    # 3. right_arm_controller spawner
+    #
+    # 作用：
+    #   - 加载并激活右臂轨迹控制器
+    #
+    # 参数：
+    #   - type 在 ros2_controllers.yaml 里声明
+    #   - joints / interfaces 在 right_arm_controller.yaml 中声明
+    # ------------------------------------------------------------------
     right_arm_controller_spawner = TimerAction(
-        period=5.0,
+        period=6.0,
         actions=[
             Node(
                 package='controller_manager',
                 executable='spawner',
                 name='right_arm_controller_spawner',
-                arguments=["right_arm_controller", right_arm_controller_yaml_path],
+                arguments=[
+                    'right_arm_controller',
+                    '--controller-manager', '/controller_manager',
+                    '--param-file', right_arm_controller_yaml_path,
+                ],
                 output='both',
             ),
         ],
     )
 
-
     # ------------------------------------------------------------------
-    # 组装 LaunchDescription
+    # LaunchDescription
     # ------------------------------------------------------------------
-
     return LaunchDescription([
-        robot_state_publisher,
         controller_manager,
         joint_state_broadcaster_spawner,
         right_arm_controller_spawner,

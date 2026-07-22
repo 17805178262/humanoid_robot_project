@@ -8,6 +8,7 @@
  */
 
 #include "humanoid_hardware_interface/driver/motor_driver.hpp"
+#include "humanoid_hardware_interface/hal/harmonic/eu_harmonic.h"
 
 #include <iostream>
 #include <thread>
@@ -52,6 +53,7 @@ MotorDriver::MotorDriver(const Config& config, hal::CanBus& bus)
       })
     , status_(MotorStatus::UNINITIALIZED)
     , last_cmd_pos_rad_(0.0)
+    , bus_device_index_(bus.getConfig().device_index) // 力控
 {
     std::cout << "[MotorDriver:" << config_.name << "] "
               << "创建完成 node=" << static_cast<int>(config_.node_id)
@@ -189,9 +191,11 @@ bool MotorDriver::configIpMode(int period_ms)
               << "配置完整 IP 模式 period=" << period_ms << "ms ..."
               << std::endl;
 
-    // --------------------------------------------------------------
-    // 1. 进入 Pre-Operational（PDO 映射修改建议在这个状态下做）
-    // --------------------------------------------------------------
+    // ------------------------------------------------------------------
+    // 第1步：进入 Pre-Operational
+    // CANopen 规范要求：PDO 映射修改必须在 Pre-Op 状态下进行
+    // 在 Operational 状态下修改 PDO 映射会被从站拒绝（SDO abort）
+    // ------------------------------------------------------------------
     {
         hal::CanFrame nmt_preop = protocol_.buildNmtCmd(
             protocol::NmtCommand::ENTER_PRE_OP);
@@ -202,49 +206,107 @@ bool MotorDriver::configIpMode(int period_ms)
             return false;
         }
 
+        // 等待节点状态切换稳定
+        // 100ms 是经验值，大多数电机足够
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
-    // --------------------------------------------------------------
-    // 2. 发送完整 IP 配置序列
-    // --------------------------------------------------------------
-    auto seq = protocol_.buildIpModeConfigSeq(period_ms);
+    // ------------------------------------------------------------------
+    // 第2步：配置 TPDO（新增）
+    //
+    // 为什么在这里配置 TPDO？
+    //   因为我们需要电机主动发送位置/速度/力矩数据
+    //   出厂默认 TPDO 触发方式和映射内容不可靠
+    //   必须在 Pre-Op 下主动配置，确保内容和触发方式符合我们的需求
+    //
+    // 配置内容：
+    //   TPDO1：位置 + 速度，每 period_ms 毫秒发一次
+    //   TPDO2：力矩 + 状态字 + 错误码，每 period_ms 毫秒发一次
+    // ------------------------------------------------------------------
+    {
+        std::cout << "[MotorDriver:" << config_.name << "] "
+                  << "配置 TPDO ..." << std::endl;
 
-    for (size_t i = 0; i < seq.size(); ++i) {
-        const hal::CanFrame& frame = seq[i];
+        auto tpdo_seq = protocol_.buildTpdoConfigSeq(period_ms);
 
-        // 从 SDO 帧里直接取 index/sub，作为确认目标
-        const uint16_t expected_index =
-            static_cast<uint16_t>(frame.data[1]) |
-            (static_cast<uint16_t>(frame.data[2]) << 8);
-        const uint8_t expected_sub = frame.data[3];
+        for (std::size_t i = 0; i < tpdo_seq.size(); ++i) {
+            const hal::CanFrame& frame = tpdo_seq[i];
 
-        bool ok = sendSdoWriteAndWaitAck(
-            frame,
-            expected_index,
-            expected_sub,
-            config_.sdo_timeout_ms);
+            const uint16_t expected_index =
+                static_cast<uint16_t>(frame.data[1]) |
+                (static_cast<uint16_t>(frame.data[2]) << 8);
+            const uint8_t expected_sub = frame.data[3];
 
-        if (!ok) {
-            std::cerr << "[MotorDriver:" << config_.name << "] "
-                      << "IP 配置第 " << (i + 1) << "/" << seq.size()
-                      << " 步失败，index=0x"
-                      << std::hex << expected_index
-                      << " sub=0x" << static_cast<int>(expected_sub)
-                      << std::dec << std::endl;
-            return false;
+            bool ok = sendSdoWriteAndWaitAck(
+                frame,
+                expected_index,
+                expected_sub,
+                config_.sdo_timeout_ms);
+
+            if (!ok) {
+                std::cerr << "[MotorDriver:" << config_.name << "] "
+                          << "TPDO 配置第 " << (i + 1)
+                          << "/" << tpdo_seq.size()
+                          << " 步失败"
+                          << " index=0x" << std::hex << expected_index
+                          << " sub=0x" << static_cast<int>(expected_sub)
+                          << std::dec
+                          << std::endl;
+                return false;
+            }
+
+            std::cout << "[MotorDriver:" << config_.name << "] "
+                      << "TPDO 配置 " << (i + 1)
+                      << "/" << tpdo_seq.size()
+                      << " 确认成功" << std::endl;
+
+            sdoDelay();
         }
 
         std::cout << "[MotorDriver:" << config_.name << "] "
-                  << "IP 配置 " << (i + 1) << "/" << seq.size()
-                  << " 确认成功" << std::endl;
-
-        sdoDelay();
+                  << "TPDO 配置完成" << std::endl;
     }
 
-    // --------------------------------------------------------------
-    // 3. 启动节点（进入 Operational）
-    // --------------------------------------------------------------
+    // ------------------------------------------------------------------
+    // 第3步：发送完整 IP 配置序列（RPDO + 模式）
+    // ------------------------------------------------------------------
+    {
+        auto seq = protocol_.buildIpModeConfigSeq(period_ms);
+
+        for (std::size_t i = 0; i < seq.size(); ++i) {
+            const hal::CanFrame& frame = seq[i];
+
+            const uint16_t expected_index =
+                static_cast<uint16_t>(frame.data[1]) |
+                (static_cast<uint16_t>(frame.data[2]) << 8);
+            const uint8_t expected_sub = frame.data[3];
+
+            bool ok = sendSdoWriteAndWaitAck(
+                frame,
+                expected_index,
+                expected_sub,
+                config_.sdo_timeout_ms);
+
+            if (!ok) {
+                std::cerr << "[MotorDriver:" << config_.name << "] "
+                          << "IP 配置第 " << (i + 1)
+                          << "/" << seq.size()
+                          << " 步失败" << std::endl;
+                return false;
+            }
+
+            sdoDelay();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 第4步：启动节点（进入 Operational）
+    //
+    // 为什么必须在这步之后 TPDO 才会开始发送？
+    //   CANopen 规范规定：TPDO 只在 Operational 状态下发送
+    //   Pre-Op 状态下即使配置好了 TPDO，也不会实际发出数据
+    //   所以 NMT Start 是让 TPDO 真正"活起来"的关键
+    // ------------------------------------------------------------------
     {
         hal::CanFrame nmt_start = protocol_.buildNmtCmd(
             protocol::NmtCommand::START_NODE);
@@ -258,24 +320,71 @@ bool MotorDriver::configIpMode(int period_ms)
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
-    // --------------------------------------------------------------
-    // 4. 主动读取模式显示，确认已经切换成 7（IP模式）
-    // --------------------------------------------------------------
-    int8_t mode_display = 0;
-    if (!readOperateMode(mode_display)) {
-        std::cerr << "[MotorDriver:" << config_.name << "] "
-                  << "读取模式显示失败" << std::endl;
-        return false;
+    // ------------------------------------------------------------------
+    // 第5步：等待第一帧 TPDO 到达
+    //
+    // 为什么要等？
+    //   NMT Start 之后电机需要一点时间才会发出第一帧 TPDO
+    //   如果不等，后面的 enable 序列可能在 TPDO 还没建立时就发出
+    //   这时如果调用者依赖 getFeedback() 读初始位置，会读到全 0
+    //
+    // 等待策略：
+    //   最多等 2 秒（200 × 10ms）
+    //   一旦收到 tpdo1_received = true 就继续
+    //   如果超时，报错返回 false（不允许在没有 TPDO 的情况下继续）
+    // ------------------------------------------------------------------
+    {
+        std::cout << "[MotorDriver:" << config_.name << "] "
+                  << "等待第一帧 TPDO ..." << std::endl;
+
+        bool tpdo_received = false;
+
+        for (int i = 0; i < 200; ++i) {
+            std::this_thread::sleep_for(
+                std::chrono::milliseconds(10));
+
+            auto fb = getFeedback();
+            if (fb.tpdo1_received) {
+                tpdo_received = true;
+                break;
+            }
+        }
+
+        if (!tpdo_received) {
+            std::cerr << "[MotorDriver:" << config_.name << "] "
+                      << "等待 TPDO 超时2秒,"
+                      << "请检查 TPDO 配置是否生效" << std::endl;
+            return false;
+        }
+
+        std::cout << "[MotorDriver:" << config_.name << "] "
+                  << "已收到第一帧 TPDO ✅" << std::endl;
     }
 
-    std::cout << "[MotorDriver:" << config_.name << "] "
-              << "当前模式显示 = " << static_cast<int>(mode_display)
-              << std::endl;
+    // ------------------------------------------------------------------
+    // 第6步：验证操作模式
+    // 确认电机真的切换到了 IP 模式
+    // ------------------------------------------------------------------
+    {
+        int8_t mode_display = 0;
+        if (!readOperateMode(mode_display)) {
+            std::cerr << "[MotorDriver:" << config_.name << "] "
+                      << "读取模式显示失败" << std::endl;
+            return false;
+        }
 
-    if (mode_display != protocol::OperateMode::INTERPOLATED_POS) {
-        std::cerr << "[MotorDriver:" << config_.name << "] "
-                  << "模式未切换到 IP(7)" << std::endl;
-        return false;
+        std::cout << "[MotorDriver:" << config_.name << "] "
+                  << "当前模式显示 = "
+                  << static_cast<int>(mode_display)
+                  << std::endl;
+
+        if (mode_display != protocol::OperateMode::INTERPOLATED_POS) {
+            std::cerr << "[MotorDriver:" << config_.name << "] "
+                      << "模式未切换到 IP(7)，当前="
+                      << static_cast<int>(mode_display)
+                      << std::endl;
+            return false;
+        }
     }
 
     std::cout << "[MotorDriver:" << config_.name << "] "
@@ -283,6 +392,13 @@ bool MotorDriver::configIpMode(int period_ms)
 
     return true;
 }
+
+
+void MotorDriver::setSafetyChecker(safety::SafetyChecker* checker)
+{
+    safety_checker_ = checker;
+}
+
 
 // ==========================================================================
 // 主动读取接口（第二版重点）
@@ -327,6 +443,7 @@ bool MotorDriver::readActualPosition(double& value_rad)
     return true;
 }
 
+
 bool MotorDriver::readActualVelocity(double& value_rad_s)
 {
     int32_t pulse = 0;
@@ -368,19 +485,37 @@ bool MotorDriver::sendPosition(double pos_rad)
 {
     MotorStatus s = status_.load();
     if (s != MotorStatus::ENABLED && s != MotorStatus::RUNNING) {
+        const std::string err =
+            "电机未使能（当前状态: " + motorStatusToString(s) + "）";
+
+        {
+            std::lock_guard<std::mutex> lock(send_diag_mtx_);
+            last_send_error_message_ = err;
+        }
+        last_send_ok_.store(false);
+        send_fail_count_.fetch_add(1);
+
         std::cerr << "[MotorDriver:" << config_.name << "] "
-                  << "sendPosition 失败：电机未使能（当前状态: "
-                  << motorStatusToString(s) << "）" << std::endl;
+                  << "sendPosition 失败：" << err << std::endl;
         return false;
     }
 
     if (!checkPositionLimit(pos_rad)) {
+        const std::string err =
+            "超出限位范围 [" +
+            std::to_string(config_.pos_limit_min) + ", " +
+            std::to_string(config_.pos_limit_max) + "] 目标=" +
+            std::to_string(pos_rad) + " rad";
+
+        {
+            std::lock_guard<std::mutex> lock(send_diag_mtx_);
+            last_send_error_message_ = err;
+        }
+        last_send_ok_.store(false);
+        send_fail_count_.fetch_add(1);
+
         std::cerr << "[MotorDriver:" << config_.name << "] "
-                  << "sendPosition 失败：超出限位范围 ["
-                  << config_.pos_limit_min << ", "
-                  << config_.pos_limit_max << "] "
-                  << "目标=" << pos_rad << " rad"
-                  << std::endl;
+                  << "sendPosition 失败：" << err << std::endl;
         return false;
     }
 
@@ -390,9 +525,149 @@ bool MotorDriver::sendPosition(double pos_rad)
     if (ok) {
         last_cmd_pos_rad_ = pos_rad;
         status_.store(MotorStatus::RUNNING);
+
+        last_send_ok_.store(true);
+        send_success_count_.fetch_add(1);
+
+        {
+            std::lock_guard<std::mutex> lock(send_diag_mtx_);
+            last_send_error_message_.clear();
+        }
     } else {
+        const std::string err = "CanBus::send(frame) 返回 false";
+
+        {
+            std::lock_guard<std::mutex> lock(send_diag_mtx_);
+            last_send_error_message_ = err;
+        }
+        last_send_ok_.store(false);
+        send_fail_count_.fetch_add(1);
+
         std::cerr << "[MotorDriver:" << config_.name << "] "
                   << "sendPosition 发送失败" << std::endl;
+    }
+
+    return ok;
+}
+
+
+// ==========================================================================
+// switchToTorqueMode - 切换到轮廓力矩模式
+// ==========================================================================
+bool MotorDriver::switchToTorqueMode()
+{
+    std::cout << "[MotorDriver:" << config_.name << "] "
+              << "切换到轮廓力矩模式..." << std::endl;
+
+    // 用厂商 API 发一个 0 力矩，它内部会自动：
+    //   1. 切换到 ProfileTorque 模式
+    //   2. 配置 PDO
+    //   3. 设置控制字
+    int ret = harmonic_profileTorqueControl(
+        static_cast<huint8>(bus_device_index_),
+        static_cast<huint8>(config_.node_id),
+        0,      // 先发 0 力矩
+        100,    // slope
+        false   // 第一次调用 isUpdate=false
+    );
+
+    if (ret != HARMONIC_SUCCESS) {
+        std::cerr << "[MotorDriver:" << config_.name << "] "
+                  << "切换力矩模式失败，ret=" << ret << std::endl;
+        return false;
+    }
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+
+    // 验证模式
+    int8_t mode = 0;
+    if (readOperateMode(mode)) {
+        std::cout << "[MotorDriver:" << config_.name << "] "
+                  << "当前模式=" << static_cast<int>(mode)
+                  << (mode == protocol::OperateMode::PROFILE_TORQUE
+                          ? " ✅ 力矩模式" : "")
+                  << std::endl;
+    }
+
+    return true;
+}
+
+bool MotorDriver::sendTorque(int16_t torque_permille)
+{
+    const MotorStatus s = status_.load();
+    if (s != MotorStatus::ENABLED && s != MotorStatus::RUNNING) {
+        std::cerr << "[MotorDriver:" << config_.name << "] "
+                  << "sendTorque 失败：电机未使能（状态: "
+                  << motorStatusToString(s) << "）" << std::endl;
+        return false;
+    }
+
+    // ------------------------------------------------------------------
+    // 直接通过 SDO 写对象字典 0x6071（Target Torque）
+    //
+    // 这里用 int16_t 是为了支持正/负力矩：
+    //   正值 = 正方向
+    //   负值 = 反方向
+    //
+    // CANopen 标准里 0x6071 是有符号 16 位目标力矩。
+    // ------------------------------------------------------------------
+    hal::CanFrame frame = protocol_.buildSetTargetTorqueCmd(torque_permille);
+
+    bool ok = sendSdoWriteAndWaitAck(
+        frame,
+        protocol::ObjDict::TARGET_TORQUE,
+        0x00,
+        config_.sdo_timeout_ms);
+
+    if (!ok) {
+        std::cerr << "[MotorDriver:" << config_.name << "] "
+                  << "sendTorque 失败：torque=" << torque_permille
+                  << std::endl;
+        return false;
+    }
+
+    status_.store(MotorStatus::RUNNING);
+    return true;
+}
+
+// ==========================================================================
+// switchToPositionMode - 切回 IP 插补位置模式
+// ==========================================================================
+bool MotorDriver::switchToPositionMode(int period_ms)
+{
+    std::cout << "[MotorDriver:" << config_.name << "] "
+              << "切回 IP 插补位置模式..." << std::endl;
+
+    // ------------------------------------------------------------------
+    // 1. 先发送 0 力矩，让电机平滑停止
+    // ------------------------------------------------------------------
+    std::cout << "[MotorDriver:" << config_.name << "] "
+              << "清零力矩..." << std::endl;
+
+    sendTorque(0);
+
+    // 等待力矩降到 0，给电机一点稳定时间
+    std::this_thread::sleep_for(std::chrono::milliseconds(300));
+
+    // ------------------------------------------------------------------
+    // 2. 调用 configIpMode() 重新进入 IP 模式
+    //
+    // configIpMode() 内部会：
+    //   a. NMT Pre-Op
+    //   b. 配置 TPDO
+    //   c. 配置 RPDO + 操作模式切换到 7
+    //   d. NMT Start
+    //   e. 等待第一帧 TPDO 确认数据流重建
+    //   f. 验证模式
+    // ------------------------------------------------------------------
+    bool ok = configIpMode(period_ms);
+
+    if (ok) {
+        std::cout << "[MotorDriver:" << config_.name << "] "
+                  << "已切回 IP 位置模式" << std::endl;
+    } else {
+        std::cerr << "[MotorDriver:" << config_.name << "] "
+                  << "切回位置模式失败" << std::endl;
     }
 
     return ok;
@@ -425,6 +700,27 @@ bool MotorDriver::isEnabled() const
     return s == MotorStatus::ENABLED || s == MotorStatus::RUNNING;
 }
 
+uint64_t MotorDriver::getSendSuccessCount() const
+{
+    return send_success_count_.load();
+}
+
+uint64_t MotorDriver::getSendFailCount() const
+{
+    return send_fail_count_.load();
+}
+
+bool MotorDriver::getLastSendOk() const
+{
+    return last_send_ok_.load();
+}
+
+std::string MotorDriver::getLastSendErrorMessage() const
+{
+    std::lock_guard<std::mutex> lock(send_diag_mtx_);
+    return last_send_error_message_;
+}
+
 // ==========================================================================
 // onFrame - 处理收到的帧
 // ==========================================================================
@@ -432,7 +728,7 @@ bool MotorDriver::isEnabled() const
 void MotorDriver::onFrame(const hal::CanFrame& frame)
 {
     // --------------------------------------------------------------
-    // 1. 先检查是否是本节点的 SDO 响应
+    // 1. SDO 响应处理
     // --------------------------------------------------------------
     const uint32_t sdo_resp_id = 0x580 + config_.node_id;
 
@@ -444,7 +740,6 @@ void MotorDriver::onFrame(const hal::CanFrame& frame)
                      (static_cast<uint16_t>(frame.data[2]) << 8);
         reply.sub   = frame.data[3];
 
-        // abort 响应：0x80
         if (reply.cmd == 0x80 && frame.len >= 8) {
             reply.abort = true;
             reply.abort_code =
@@ -453,27 +748,25 @@ void MotorDriver::onFrame(const hal::CanFrame& frame)
                (static_cast<uint32_t>(frame.data[6]) << 16) |
                (static_cast<uint32_t>(frame.data[7]) << 24);
         }
-        // 写确认：0x60
         else if (reply.cmd == 0x60) {
             reply.size = 0;
         }
-        // 读响应：expedited upload
-        else if (reply.cmd == 0x4F) {  // 1 byte
+        else if (reply.cmd == 0x4F) {
             reply.size = 1;
             reply.data[0] = frame.data[4];
         }
-        else if (reply.cmd == 0x4B) {  // 2 bytes
+        else if (reply.cmd == 0x4B) {
             reply.size = 2;
             reply.data[0] = frame.data[4];
             reply.data[1] = frame.data[5];
         }
-        else if (reply.cmd == 0x47) {  // 3 bytes
+        else if (reply.cmd == 0x47) {
             reply.size = 3;
             reply.data[0] = frame.data[4];
             reply.data[1] = frame.data[5];
             reply.data[2] = frame.data[6];
         }
-        else if (reply.cmd == 0x43) {  // 4 bytes
+        else if (reply.cmd == 0x43) {
             reply.size = 4;
             reply.data[0] = frame.data[4];
             reply.data[1] = frame.data[5];
@@ -489,17 +782,24 @@ void MotorDriver::onFrame(const hal::CanFrame& frame)
     }
 
     // --------------------------------------------------------------
-    // 2. 再尝试解析 TPDO / HEARTBEAT
+    // 2. TPDO / HEARTBEAT 解析
     // --------------------------------------------------------------
-    std::lock_guard<std::mutex> lock(feedback_mtx_);
-    const bool parsed = protocol_.parseFrame(frame, feedback_);
+    {
+        std::lock_guard<std::mutex> lock(feedback_mtx_);
+        const bool parsed = protocol_.parseFrame(frame, feedback_);
 
-    if (!parsed) {
-        return;
-    }
+        if (!parsed) {
+            return;
+        }
 
-    if (feedback_.error_code != 0) {
-        status_.store(MotorStatus::FAULT);
+        // 收到有效的 TPDO/心跳，更新通信时间戳
+        if (safety_checker_) {
+            safety_checker_->updateLastCommTime(config_.joint_index);
+        }
+
+        if (feedback_.error_code != 0) {
+            status_.store(MotorStatus::FAULT);
+        }
     }
 }
 

@@ -1,0 +1,68 @@
+# ==========================================================================
+# 身体硬件配置
+# 说明：
+#   - 关节名直接使用 URDF 中的 joint 名称
+#   - 假设 can2 上 node_id 是 1~6
+#   - reduction_ratio 这里只能先填占位值 101
+#     因为 URDF 不包含减速比信息
+#   - 你后面要结合真实硬件，把 body 的 reduction_ratio 改成真实值
+# ==========================================================================
+
+limb_name: "body"
+
+can:
+  tty_device: "/dev/can2"
+  interface_name: "can2"
+  device_index: 2
+  bitrate: 1000000
+
+control:
+  period_ms: 5
+  bus_warmup_ms: 800
+
+sdo:
+  timeout_ms: 1000
+  interval_ms: 30
+
+motors:
+  - joint_name: "downbody_joint"
+    node_id: 1
+    reduction_ratio: 101
+    direction: 1.0
+    pos_limit_min: -1.40
+    pos_limit_max:  0.30
+
+  - joint_name: "middlebody_joint"
+    node_id: 2
+    reduction_ratio: 101
+    direction: 1.0
+    pos_limit_min: -0.44
+    pos_limit_max:  2.00
+
+  - joint_name: "waist_joint"
+    node_id: 3
+    reduction_ratio: 101
+    direction: 1.0
+    pos_limit_min: -2.00
+    pos_limit_max:  0.50
+
+  - joint_name: "chest_joint"
+    node_id: 4
+    reduction_ratio: 101
+    direction: 1.0
+    pos_limit_min: -1.40
+    pos_limit_max:  1.40
+
+  - joint_name: "neck_joint"
+    node_id: 5
+    reduction_ratio: 101
+    direction: 1.0
+    pos_limit_min: -1.40
+    pos_limit_max:  1.40
+
+  - joint_name: "head_joint"
+    node_id: 6
+    reduction_ratio: 101
+    direction: 1.0
+    pos_limit_min: -0.28
+    pos_limit_max:  0.354

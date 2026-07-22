@@ -215,7 +215,7 @@ void SafetyChecker::triggerEmergencyStop(const std::string& reason)
     emergency_stopped_.store(true);
     emergency_reason_ = reason;
 
-    std::cerr << "[SafetyChecker] ⚠️ 急停触发！原因: " << reason << std::endl;
+    std::cerr << "[SafetyChecker] 急停触发！原因: " << reason << std::endl;
 
     SafetyCheckResult result;
     result.safe = false;

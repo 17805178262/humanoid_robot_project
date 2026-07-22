@@ -1,0 +1,688 @@
+[0.218s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.219s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0xffffb6f34550>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffffb6f03dc0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffffb6f03dc0>>)
+[0.540s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.540s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.540s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.540s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.540s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.540s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.540s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/hx-agx-orin/SONG_TEST/ros2_ws'
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.541s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.542s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.542s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.542s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.566s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.566s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.567s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.567s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.567s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.567s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.567s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.567s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.568s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.568s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.568s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.568s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.568s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.568s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.569s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extensions ['ignore', 'ignore_ament_install']
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extension 'ignore'
+[0.570s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extension 'ignore_ament_install'
+[0.571s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extensions ['colcon_pkg']
+[0.571s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extension 'colcon_pkg'
+[0.571s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extensions ['colcon_meta']
+[0.571s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extension 'colcon_meta'
+[0.571s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extensions ['ros']
+[0.571s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_behavior) by extension 'ros'
+[0.576s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_behavior' with type 'ros.ament_cmake' and name 'humanoid_behavior'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extension 'ignore'
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extension 'ignore_ament_install'
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extensions ['colcon_pkg']
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extension 'colcon_pkg'
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extensions ['colcon_meta']
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extension 'colcon_meta'
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extensions ['ros']
+[0.577s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_bringup) by extension 'ros'
+[0.579s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_bringup' with type 'ros.ament_cmake' and name 'humanoid_bringup'
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extension 'ignore'
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extension 'ignore_ament_install'
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extensions ['colcon_pkg']
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extension 'colcon_pkg'
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extensions ['colcon_meta']
+[0.579s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extension 'colcon_meta'
+[0.580s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extensions ['ros']
+[0.580s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_control_interface) by extension 'ros'
+[0.581s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_control_interface' with type 'ros.ament_cmake' and name 'humanoid_control_interface'
+[0.581s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extensions ['ignore', 'ignore_ament_install']
+[0.581s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extension 'ignore'
+[0.581s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extension 'ignore_ament_install'
+[0.581s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extensions ['colcon_pkg']
+[0.581s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extension 'colcon_pkg'
+[0.582s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extensions ['colcon_meta']
+[0.582s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extension 'colcon_meta'
+[0.582s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extensions ['ros']
+[0.582s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_description) by extension 'ros'
+[0.583s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_description' with type 'ros.ament_cmake' and name 'humanoid_description'
+[0.583s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.583s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extension 'ignore'
+[0.583s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extension 'ignore_ament_install'
+[0.583s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extensions ['colcon_pkg']
+[0.583s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extension 'colcon_pkg'
+[0.584s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extensions ['colcon_meta']
+[0.584s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extension 'colcon_meta'
+[0.584s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extensions ['ros']
+[0.584s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_hardware_interface) by extension 'ros'
+[0.586s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_hardware_interface' with type 'ros.ament_cmake' and name 'humanoid_hardware_interface'
+[0.586s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extensions ['ignore', 'ignore_ament_install']
+[0.586s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extension 'ignore'
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extension 'ignore_ament_install'
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extensions ['colcon_pkg']
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extension 'colcon_pkg'
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extensions ['colcon_meta']
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extension 'colcon_meta'
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extensions ['ros']
+[0.587s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_msgs) by extension 'ros'
+[0.588s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_msgs' with type 'ros.ament_cmake' and name 'humanoid_msgs'
+[0.588s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extensions ['ignore', 'ignore_ament_install']
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extension 'ignore'
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extension 'ignore_ament_install'
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extensions ['colcon_pkg']
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extension 'colcon_pkg'
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extensions ['colcon_meta']
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extension 'colcon_meta'
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extensions ['ros']
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_navigation) by extension 'ros'
+[0.590s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_navigation' with type 'ros.ament_cmake' and name 'humanoid_navigation'
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extensions ['ignore', 'ignore_ament_install']
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extension 'ignore'
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extension 'ignore_ament_install'
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extensions ['colcon_pkg']
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extension 'colcon_pkg'
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extensions ['colcon_meta']
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extension 'colcon_meta'
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extensions ['ros']
+[0.591s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_perception) by extension 'ros'
+[0.593s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_perception' with type 'ros.ament_cmake' and name 'humanoid_perception'
+[0.593s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extensions ['ignore', 'ignore_ament_install']
+[0.593s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extension 'ignore'
+[0.593s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extension 'ignore_ament_install'
+[0.593s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extensions ['colcon_pkg']
+[0.593s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extension 'colcon_pkg'
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extensions ['colcon_meta']
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extension 'colcon_meta'
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extensions ['ros']
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(src/humanoid_state_estimation) by extension 'ros'
+[0.595s] DEBUG:colcon.colcon_core.package_identification:Package 'src/humanoid_state_estimation' with type 'ros.ament_cmake' and name 'humanoid_state_estimation'
+[0.595s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.595s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.595s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.595s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.595s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.639s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.639s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.639s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.639s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.639s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.640s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.641s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.641s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.641s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.642s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 0 installed packages in /home/hx-agx-orin/SONG_TEST/ros2_ws/install
+[0.644s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 295 installed packages in /opt/ros/humble
+[0.647s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'cmake_args' from command line to 'None'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'cmake_target' from command line to 'None'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'cmake_clean_cache' from command line to 'False'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'cmake_clean_first' from command line to 'False'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'cmake_force_configure' from command line to 'False'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'ament_cmake_args' from command line to 'None'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'catkin_cmake_args' from command line to 'None'
+[0.750s] Level 5:colcon.colcon_core.verb:set package 'humanoid_behavior' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.751s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_behavior' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_behavior', 'symlink_install': False, 'test_result_base': None}
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'cmake_args' from command line to 'None'
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'cmake_target' from command line to 'None'
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'cmake_clean_cache' from command line to 'False'
+[0.751s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'cmake_clean_first' from command line to 'False'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'cmake_force_configure' from command line to 'False'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'ament_cmake_args' from command line to 'None'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'catkin_cmake_args' from command line to 'None'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_control_interface' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.752s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_control_interface' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_control_interface', 'symlink_install': False, 'test_result_base': None}
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'cmake_args' from command line to 'None'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'cmake_target' from command line to 'None'
+[0.752s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.753s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description', 'symlink_install': False, 'test_result_base': None}
+[0.753s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'cmake_args' from command line to 'None'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'cmake_target' from command line to 'None'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'cmake_clean_cache' from command line to 'False'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'cmake_clean_first' from command line to 'False'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'cmake_force_configure' from command line to 'False'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'ament_cmake_args' from command line to 'None'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'catkin_cmake_args' from command line to 'None'
+[0.754s] Level 5:colcon.colcon_core.verb:set package 'humanoid_msgs' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.754s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_msgs' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs', 'symlink_install': False, 'test_result_base': None}
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'cmake_args' from command line to 'None'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'cmake_target' from command line to 'None'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'cmake_clean_cache' from command line to 'False'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'cmake_clean_first' from command line to 'False'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'cmake_force_configure' from command line to 'False'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'ament_cmake_args' from command line to 'None'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'catkin_cmake_args' from command line to 'None'
+[0.755s] Level 5:colcon.colcon_core.verb:set package 'humanoid_navigation' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.755s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_navigation' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_navigation', 'symlink_install': False, 'test_result_base': None}
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'cmake_args' from command line to 'None'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'cmake_target' from command line to 'None'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'cmake_clean_cache' from command line to 'False'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'cmake_clean_first' from command line to 'False'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'cmake_force_configure' from command line to 'False'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'ament_cmake_args' from command line to 'None'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'catkin_cmake_args' from command line to 'None'
+[0.756s] Level 5:colcon.colcon_core.verb:set package 'humanoid_perception' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.756s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_perception' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_perception', 'symlink_install': False, 'test_result_base': None}
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'cmake_args' from command line to 'None'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'cmake_target' from command line to 'None'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'cmake_clean_cache' from command line to 'False'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'cmake_clean_first' from command line to 'False'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'cmake_force_configure' from command line to 'False'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'ament_cmake_args' from command line to 'None'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'catkin_cmake_args' from command line to 'None'
+[0.757s] Level 5:colcon.colcon_core.verb:set package 'humanoid_state_estimation' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.757s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_state_estimation' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_state_estimation', 'symlink_install': False, 'test_result_base': None}
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'cmake_args' from command line to 'None'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'cmake_target' from command line to 'None'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'cmake_clean_cache' from command line to 'False'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'cmake_clean_first' from command line to 'False'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'cmake_force_configure' from command line to 'False'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'ament_cmake_args' from command line to 'None'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'catkin_cmake_args' from command line to 'None'
+[0.758s] Level 5:colcon.colcon_core.verb:set package 'humanoid_hardware_interface' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.758s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_hardware_interface' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface', 'symlink_install': False, 'test_result_base': None}
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'cmake_args' from command line to 'None'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'cmake_target' from command line to 'None'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'cmake_clean_cache' from command line to 'False'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'cmake_clean_first' from command line to 'False'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'cmake_force_configure' from command line to 'False'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'ament_cmake_args' from command line to 'None'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'catkin_cmake_args' from command line to 'None'
+[0.759s] Level 5:colcon.colcon_core.verb:set package 'humanoid_bringup' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.759s] DEBUG:colcon.colcon_core.verb:Building package 'humanoid_bringup' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup', 'merge_install': False, 'path': '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_bringup', 'symlink_install': False, 'test_result_base': None}
+[0.760s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.762s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.763s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs' with build type 'ament_cmake'
+[0.763s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs'
+[0.768s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.768s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.768s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.774s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description' with build type 'ament_cmake'
+[0.775s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description'
+[0.775s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.776s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.781s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_behavior' with build type 'ament_cmake'
+[0.781s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_behavior'
+[0.782s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.782s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.787s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_control_interface' with build type 'ament_cmake'
+[0.787s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_control_interface'
+[0.788s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.788s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.793s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_navigation' with build type 'ament_cmake'
+[0.793s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_navigation'
+[0.794s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.794s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.799s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_perception' with build type 'ament_cmake'
+[0.800s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_perception'
+[0.800s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.800s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.806s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_state_estimation' with build type 'ament_cmake'
+[0.806s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_state_estimation'
+[0.807s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.807s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.822s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs
+[0.828s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description
+[0.832s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_behavior -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior
+[0.838s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_control_interface -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface
+[0.841s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_navigation -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation
+[0.845s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_perception -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception
+[0.857s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_state_estimation -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation
+[2.215s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_description -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description
+[2.216s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description -- -j8 -l8
+[2.273s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_control_interface -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface
+[2.274s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface -- -j8 -l8
+[2.291s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description -- -j8 -l8
+[2.310s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description
+[2.350s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface -- -j8 -l8
+[2.358s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface
+[2.422s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_description)
+[2.430s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description' for CMake module files
+[2.432s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description' for CMake config files
+[2.433s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_description', 'cmake_prefix_path')
+[2.433s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/hook/cmake_prefix_path.ps1'
+[2.435s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/hook/cmake_prefix_path.dsv'
+[2.436s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/hook/cmake_prefix_path.sh'
+[2.439s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_description
+[2.440s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/bin'
+[2.440s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/lib/pkgconfig/humanoid_description.pc'
+[2.441s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/lib/python3.10/site-packages'
+[2.442s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/bin'
+[2.443s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.ps1'
+[2.445s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.dsv'
+[2.447s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.sh'
+[2.448s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.bash'
+[2.450s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.zsh'
+[2.451s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/colcon-core/packages/humanoid_description)
+[2.453s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_description)
+[2.454s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description' for CMake module files
+[2.454s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description' for CMake config files
+[2.455s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_description', 'cmake_prefix_path')
+[2.455s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/hook/cmake_prefix_path.ps1'
+[2.457s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/hook/cmake_prefix_path.dsv'
+[2.458s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/hook/cmake_prefix_path.sh'
+[2.459s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/bin'
+[2.459s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/lib/pkgconfig/humanoid_description.pc'
+[2.460s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/lib/python3.10/site-packages'
+[2.460s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/bin'
+[2.461s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.ps1'
+[2.463s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.dsv'
+[2.464s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.sh'
+[2.465s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.bash'
+[2.466s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/humanoid_description/package.zsh'
+[2.467s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description/share/colcon-core/packages/humanoid_description)
+[2.469s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_control_interface)
+[2.470s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_control_interface
+[2.470s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface' for CMake module files
+[2.471s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface' for CMake config files
+[2.472s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_control_interface', 'cmake_prefix_path')
+[2.472s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/hook/cmake_prefix_path.ps1'
+[2.473s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/hook/cmake_prefix_path.dsv'
+[2.474s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/hook/cmake_prefix_path.sh'
+[2.475s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/bin'
+[2.475s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/lib/pkgconfig/humanoid_control_interface.pc'
+[2.476s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/lib/python3.10/site-packages'
+[2.476s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/bin'
+[2.477s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.ps1'
+[2.478s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.dsv'
+[2.479s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.sh'
+[2.481s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.bash'
+[2.482s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.zsh'
+[2.482s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/colcon-core/packages/humanoid_control_interface)
+[2.484s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_control_interface)
+[2.484s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface' for CMake module files
+[2.486s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface' for CMake config files
+[2.486s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_control_interface', 'cmake_prefix_path')
+[2.487s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/hook/cmake_prefix_path.ps1'
+[2.488s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/hook/cmake_prefix_path.dsv'
+[2.488s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/hook/cmake_prefix_path.sh'
+[2.490s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/bin'
+[2.490s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/lib/pkgconfig/humanoid_control_interface.pc'
+[2.491s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/lib/python3.10/site-packages'
+[2.492s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/bin'
+[2.492s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.ps1'
+[2.494s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.dsv'
+[2.495s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.sh'
+[2.496s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.bash'
+[2.497s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/humanoid_control_interface/package.zsh'
+[2.498s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface/share/colcon-core/packages/humanoid_control_interface)
+[3.267s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_behavior -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior
+[3.270s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior -- -j8 -l8
+[3.277s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_navigation -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation
+[3.279s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation -- -j8 -l8
+[3.284s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_perception -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception
+[3.286s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception -- -j8 -l8
+[3.330s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_state_estimation -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation
+[3.333s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation -- -j8 -l8
+[3.348s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior -- -j8 -l8
+[3.350s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior
+[3.354s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation -- -j8 -l8
+[3.356s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation
+[3.363s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception -- -j8 -l8
+[3.368s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception
+[3.375s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_behavior)
+[3.375s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior' for CMake module files
+[3.378s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_behavior
+[3.380s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior' for CMake config files
+[3.380s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_behavior', 'cmake_prefix_path')
+[3.381s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/hook/cmake_prefix_path.ps1'
+[3.382s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/hook/cmake_prefix_path.dsv'
+[3.383s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/hook/cmake_prefix_path.sh'
+[3.387s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/bin'
+[3.387s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/lib/pkgconfig/humanoid_behavior.pc'
+[3.388s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/lib/python3.10/site-packages'
+[3.389s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/bin'
+[3.390s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.ps1'
+[3.393s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.dsv'
+[3.394s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.sh'
+[3.395s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.bash'
+[3.396s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.zsh'
+[3.396s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/colcon-core/packages/humanoid_behavior)
+[3.398s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_behavior)
+[3.398s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior' for CMake module files
+[3.399s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior' for CMake config files
+[3.399s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_behavior', 'cmake_prefix_path')
+[3.400s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/hook/cmake_prefix_path.ps1'
+[3.401s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/hook/cmake_prefix_path.dsv'
+[3.402s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/hook/cmake_prefix_path.sh'
+[3.403s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/bin'
+[3.403s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/lib/pkgconfig/humanoid_behavior.pc'
+[3.404s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/lib/python3.10/site-packages'
+[3.404s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/bin'
+[3.405s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.ps1'
+[3.406s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.dsv'
+[3.408s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.sh'
+[3.408s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.bash'
+[3.409s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/humanoid_behavior/package.zsh'
+[3.410s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior/share/colcon-core/packages/humanoid_behavior)
+[3.413s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_perception)
+[3.414s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception' for CMake module files
+[3.415s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_perception
+[3.416s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception' for CMake config files
+[3.416s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_perception', 'cmake_prefix_path')
+[3.417s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/hook/cmake_prefix_path.ps1'
+[3.418s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/hook/cmake_prefix_path.dsv'
+[3.419s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/hook/cmake_prefix_path.sh'
+[3.420s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/bin'
+[3.421s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/lib/pkgconfig/humanoid_perception.pc'
+[3.421s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/lib/python3.10/site-packages'
+[3.422s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/bin'
+[3.423s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.ps1'
+[3.424s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.dsv'
+[3.425s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.sh'
+[3.426s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.bash'
+[3.427s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.zsh'
+[3.427s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/colcon-core/packages/humanoid_perception)
+[3.429s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_perception)
+[3.429s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception' for CMake module files
+[3.430s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception' for CMake config files
+[3.431s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_perception', 'cmake_prefix_path')
+[3.431s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/hook/cmake_prefix_path.ps1'
+[3.432s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/hook/cmake_prefix_path.dsv'
+[3.433s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/hook/cmake_prefix_path.sh'
+[3.434s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/bin'
+[3.434s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/lib/pkgconfig/humanoid_perception.pc'
+[3.435s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/lib/python3.10/site-packages'
+[3.436s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/bin'
+[3.436s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.ps1'
+[3.438s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.dsv'
+[3.439s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.sh'
+[3.440s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.bash'
+[3.440s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/humanoid_perception/package.zsh'
+[3.441s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception/share/colcon-core/packages/humanoid_perception)
+[3.442s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_navigation)
+[3.443s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation' for CMake module files
+[3.444s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_navigation
+[3.445s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation' for CMake config files
+[3.445s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_navigation', 'cmake_prefix_path')
+[3.446s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/hook/cmake_prefix_path.ps1'
+[3.447s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/hook/cmake_prefix_path.dsv'
+[3.447s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/hook/cmake_prefix_path.sh'
+[3.449s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/bin'
+[3.449s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/lib/pkgconfig/humanoid_navigation.pc'
+[3.449s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/lib/python3.10/site-packages'
+[3.450s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/bin'
+[3.451s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.ps1'
+[3.452s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.dsv'
+[3.453s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.sh'
+[3.453s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.bash'
+[3.454s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.zsh'
+[3.455s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/colcon-core/packages/humanoid_navigation)
+[3.456s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_navigation)
+[3.457s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation' for CMake module files
+[3.458s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation' for CMake config files
+[3.458s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_navigation', 'cmake_prefix_path')
+[3.458s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/hook/cmake_prefix_path.ps1'
+[3.459s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/hook/cmake_prefix_path.dsv'
+[3.460s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/hook/cmake_prefix_path.sh'
+[3.461s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/bin'
+[3.461s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/lib/pkgconfig/humanoid_navigation.pc'
+[3.462s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/lib/python3.10/site-packages'
+[3.462s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/bin'
+[3.463s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.ps1'
+[3.465s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.dsv'
+[3.466s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.sh'
+[3.467s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.bash'
+[3.468s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/humanoid_navigation/package.zsh'
+[3.469s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation/share/colcon-core/packages/humanoid_navigation)
+[3.471s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation -- -j8 -l8
+[3.474s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation
+[3.495s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_state_estimation)
+[3.496s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation' for CMake module files
+[3.497s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_state_estimation
+[3.498s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation' for CMake config files
+[3.498s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_state_estimation', 'cmake_prefix_path')
+[3.499s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/hook/cmake_prefix_path.ps1'
+[3.500s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/hook/cmake_prefix_path.dsv'
+[3.501s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/hook/cmake_prefix_path.sh'
+[3.503s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/bin'
+[3.503s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/lib/pkgconfig/humanoid_state_estimation.pc'
+[3.503s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/lib/python3.10/site-packages'
+[3.504s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/bin'
+[3.505s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.ps1'
+[3.506s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.dsv'
+[3.507s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.sh'
+[3.508s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.bash'
+[3.509s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.zsh'
+[3.510s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/colcon-core/packages/humanoid_state_estimation)
+[3.511s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_state_estimation)
+[3.512s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation' for CMake module files
+[3.513s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation' for CMake config files
+[3.513s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_state_estimation', 'cmake_prefix_path')
+[3.513s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/hook/cmake_prefix_path.ps1'
+[3.515s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/hook/cmake_prefix_path.dsv'
+[3.515s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/hook/cmake_prefix_path.sh'
+[3.517s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/bin'
+[3.517s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/lib/pkgconfig/humanoid_state_estimation.pc'
+[3.517s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/lib/python3.10/site-packages'
+[3.518s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/bin'
+[3.519s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.ps1'
+[3.520s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.dsv'
+[3.521s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.sh'
+[3.522s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.bash'
+[3.523s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/humanoid_state_estimation/package.zsh'
+[3.524s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation/share/colcon-core/packages/humanoid_state_estimation)
+[4.528s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs
+[4.533s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs -- -j8 -l8
+[13.022s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs -- -j8 -l8
+[13.028s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs
+[13.177s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_msgs)
+[13.178s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs' for CMake module files
+[13.179s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_msgs
+[13.181s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs' for CMake config files
+[13.184s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_msgs', 'cmake_prefix_path')
+[13.185s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/cmake_prefix_path.ps1'
+[13.187s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/cmake_prefix_path.dsv'
+[13.188s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/cmake_prefix_path.sh'
+[13.189s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib'
+[13.190s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_msgs', 'ld_library_path_lib')
+[13.191s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/ld_library_path_lib.ps1'
+[13.192s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/ld_library_path_lib.dsv'
+[13.193s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/ld_library_path_lib.sh'
+[13.194s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/bin'
+[13.194s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/pkgconfig/humanoid_msgs.pc'
+[13.195s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/python3.10/site-packages'
+[13.196s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/bin'
+[13.198s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.ps1'
+[13.199s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.dsv'
+[13.200s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.sh'
+[13.201s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.bash'
+[13.203s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.zsh'
+[13.204s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/colcon-core/packages/humanoid_msgs)
+[13.207s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_msgs)
+[13.208s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs' for CMake module files
+[13.210s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs' for CMake config files
+[13.212s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_msgs', 'cmake_prefix_path')
+[13.213s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/cmake_prefix_path.ps1'
+[13.216s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/cmake_prefix_path.dsv'
+[13.218s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/cmake_prefix_path.sh'
+[13.220s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib'
+[13.220s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_msgs', 'ld_library_path_lib')
+[13.221s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/ld_library_path_lib.ps1'
+[13.222s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/ld_library_path_lib.dsv'
+[13.223s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/hook/ld_library_path_lib.sh'
+[13.224s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/bin'
+[13.224s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/pkgconfig/humanoid_msgs.pc'
+[13.225s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib/python3.10/site-packages'
+[13.226s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/bin'
+[13.227s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.ps1'
+[13.230s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.dsv'
+[13.232s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.sh'
+[13.233s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.bash'
+[13.235s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/package.zsh'
+[13.236s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/colcon-core/packages/humanoid_msgs)
+[13.237s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface' with build type 'ament_cmake'
+[13.238s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface'
+[13.239s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[13.239s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[13.265s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface
+[16.195s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface
+[16.199s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface -- -j8 -l8
+[45.468s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface -- -j8 -l8
+[45.473s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface
+[45.541s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_hardware_interface)
+[45.541s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface' for CMake module files
+[45.543s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface
+[45.545s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface' for CMake config files
+[45.547s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_hardware_interface', 'cmake_prefix_path')
+[45.548s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/cmake_prefix_path.ps1'
+[45.550s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/cmake_prefix_path.dsv'
+[45.550s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/cmake_prefix_path.sh'
+[45.552s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib'
+[45.552s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_hardware_interface', 'ld_library_path_lib')
+[45.552s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/ld_library_path_lib.ps1'
+[45.553s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/ld_library_path_lib.dsv'
+[45.554s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/ld_library_path_lib.sh'
+[45.555s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/bin'
+[45.556s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/pkgconfig/humanoid_hardware_interface.pc'
+[45.557s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/python3.10/site-packages'
+[45.558s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/bin'
+[45.559s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.ps1'
+[45.562s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.dsv'
+[45.563s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.sh'
+[45.565s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.bash'
+[45.566s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.zsh'
+[45.568s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/colcon-core/packages/humanoid_hardware_interface)
+[45.570s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_hardware_interface)
+[45.571s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface' for CMake module files
+[45.573s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface' for CMake config files
+[45.575s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_hardware_interface', 'cmake_prefix_path')
+[45.575s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/cmake_prefix_path.ps1'
+[45.577s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/cmake_prefix_path.dsv'
+[45.578s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/cmake_prefix_path.sh'
+[45.580s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib'
+[45.580s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_hardware_interface', 'ld_library_path_lib')
+[45.581s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/ld_library_path_lib.ps1'
+[45.583s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/ld_library_path_lib.dsv'
+[45.584s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/hook/ld_library_path_lib.sh'
+[45.585s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/bin'
+[45.585s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/pkgconfig/humanoid_hardware_interface.pc'
+[45.586s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/python3.10/site-packages'
+[45.587s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/bin'
+[45.588s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.ps1'
+[45.590s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.dsv'
+[45.592s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.sh'
+[45.593s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.bash'
+[45.594s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.zsh'
+[45.595s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/colcon-core/packages/humanoid_hardware_interface)
+[45.596s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_bringup' with build type 'ament_cmake'
+[45.597s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_bringup'
+[45.598s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[45.598s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[45.626s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_bringup -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup
+[46.980s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_bringup -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup
+[46.984s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup -- -j8 -l8
+[47.059s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup -- -j8 -l8
+[47.065s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup
+[47.085s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_bringup)
+[47.087s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup' for CMake module files
+[47.088s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_bringup
+[47.089s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup' for CMake config files
+[47.090s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_bringup', 'cmake_prefix_path')
+[47.091s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/hook/cmake_prefix_path.ps1'
+[47.093s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/hook/cmake_prefix_path.dsv'
+[47.094s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/hook/cmake_prefix_path.sh'
+[47.096s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/bin'
+[47.096s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/lib/pkgconfig/humanoid_bringup.pc'
+[47.097s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/lib/python3.10/site-packages'
+[47.099s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/bin'
+[47.100s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.ps1'
+[47.102s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.dsv'
+[47.104s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.sh'
+[47.105s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.bash'
+[47.106s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.zsh'
+[47.108s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/colcon-core/packages/humanoid_bringup)
+[47.111s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(humanoid_bringup)
+[47.111s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup' for CMake module files
+[47.113s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup' for CMake config files
+[47.114s] Level 1:colcon.colcon_core.shell:create_environment_hook('humanoid_bringup', 'cmake_prefix_path')
+[47.115s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/hook/cmake_prefix_path.ps1'
+[47.116s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/hook/cmake_prefix_path.dsv'
+[47.118s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/hook/cmake_prefix_path.sh'
+[47.119s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/bin'
+[47.120s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/lib/pkgconfig/humanoid_bringup.pc'
+[47.121s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/lib/python3.10/site-packages'
+[47.122s] Level 1:colcon.colcon_core.environment:checking '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/bin'
+[47.123s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.ps1'
+[47.126s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.dsv'
+[47.127s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.sh'
+[47.129s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.bash'
+[47.130s] INFO:colcon.colcon_core.shell:Creating package script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/humanoid_bringup/package.zsh'
+[47.132s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup/share/colcon-core/packages/humanoid_bringup)
+[47.133s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[47.134s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[47.134s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[47.135s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[47.137s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[47.138s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/local_setup.ps1'
+[47.142s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/_local_setup_util_ps1.py'
+[47.147s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/setup.ps1'
+[47.152s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/local_setup.sh'
+[47.155s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/_local_setup_util_sh.py'
+[47.157s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/setup.sh'
+[47.161s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/local_setup.bash'
+[47.163s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/setup.bash'
+[47.166s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/local_setup.zsh'
+[47.168s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/hx-agx-orin/SONG_TEST/ros2_ws/install/setup.zsh'

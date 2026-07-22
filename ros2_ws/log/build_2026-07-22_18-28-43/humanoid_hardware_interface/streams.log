@@ -1,0 +1,210 @@
+[0.023s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface
+[0.126s] -- The C compiler identification is GNU 11.4.0
+[0.239s] -- The CXX compiler identification is GNU 11.4.0
+[0.262s] -- Detecting C compiler ABI info
+[0.403s] -- Detecting C compiler ABI info - done
+[0.427s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.427s] -- Detecting C compile features
+[0.428s] -- Detecting C compile features - done
+[0.437s] -- Detecting CXX compiler ABI info
+[0.604s] -- Detecting CXX compiler ABI info - done
+[0.630s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.631s] -- Detecting CXX compile features
+[0.632s] -- Detecting CXX compile features - done
+[0.643s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.955s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.179s] -- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+[1.276s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.287s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.306s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.333s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.368s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.467s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.473s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.651s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.697s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.772s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.790s] -- Looking for pthread.h
+[1.929s] -- Looking for pthread.h - found
+[1.929s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[2.078s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[2.082s] -- Found Threads: TRUE  
+[2.222s] -- Found rclcpp_lifecycle: 16.0.19 (/opt/ros/humble/share/rclcpp_lifecycle/cmake)
+[2.260s] -- Found hardware_interface: 2.54.0 (/opt/ros/humble/share/hardware_interface/cmake)
+[2.505s] -- Found controller_manager: 2.54.0 (/opt/ros/humble/share/controller_manager/cmake)
+[2.577s] -- Found humanoid_msgs: 0.1.0 (/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/share/humanoid_msgs/cmake)
+[2.603s] -- Found std_srvs: 4.9.1 (/opt/ros/humble/share/std_srvs/cmake)
+[2.629s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[2.801s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[2.803s] -- Configured cppcheck include dirs: /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface/include;$<BUILD_INTERFACE:/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface/include>
+[2.803s] -- Configured cppcheck exclude dirs and/or files: 
+[2.805s] -- Added test 'flake8' to check Python code syntax and style conventions
+[2.807s] -- Added test 'lint_cmake' to check CMake code style
+[2.809s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[2.816s] -- Added test 'uncrustify' to check C / C++ code style
+[2.816s] -- Configured uncrustify additional arguments: 
+[2.818s] -- Added test 'xmllint' to check XML markup files
+[2.824s] -- Configuring done
+[2.899s] -- Generating done
+[2.923s] -- Build files have been written to: /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface
+[2.954s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake /home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface -DCMAKE_INSTALL_PREFIX=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface
+[2.958s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface -- -j8 -l8
+[3.056s] [  5%] [32mBuilding CXX object CMakeFiles/hal_lib.dir/src/hal/can_bus.cpp.o[0m
+[3.057s] [  5%] [32mBuilding CXX object CMakeFiles/bringup_lib.dir/src/bringup/can_bringup.cpp.o[0m
+[4.028s] [  7%] [32m[1mLinking CXX static library libhal_lib.a[0m
+[4.083s] [  7%] Built target hal_lib
+[4.122s] [ 12%] [32mBuilding CXX object CMakeFiles/protocol_lib.dir/src/protocol/canopen_protocol.cpp.o[0m
+[4.122s] [ 12%] [32mBuilding CXX object CMakeFiles/test_can_bus.dir/test/test_can_bus.cpp.o[0m
+[4.210s] [ 15%] [32m[1mLinking CXX static library libbringup_lib.a[0m
+[4.274s] [ 15%] Built target bringup_lib
+[5.271s] [ 17%] [32m[1mLinking CXX static library libprotocol_lib.a[0m
+[5.285s] [ 20%] [32m[1mLinking CXX executable test_can_bus[0m
+[5.329s] [ 20%] Built target protocol_lib
+[5.369s] [ 28%] [32mBuilding CXX object CMakeFiles/test_bringup.dir/test/test_bringup.cpp.o[0m
+[5.369s] [ 28%] [32mBuilding CXX object CMakeFiles/safety_lib.dir/src/safety/safety_checker.cpp.o[0m
+[5.370s] [ 28%] [32mBuilding CXX object CMakeFiles/test_protocol.dir/test/test_protocol.cpp.o[0m
+[5.481s] [ 28%] Built target test_can_bus
+[6.731s] [ 30%] [32m[1mLinking CXX executable test_bringup[0m
+[6.839s] [ 33%] [32m[1mLinking CXX executable test_protocol[0m
+[6.939s] [ 33%] Built target test_bringup
+[7.047s] [ 33%] Built target test_protocol
+[7.082s] [ 35%] [32m[1mLinking CXX static library libsafety_lib.a[0m
+[7.147s] [ 35%] Built target safety_lib
+[7.182s] [ 38%] [32mBuilding CXX object CMakeFiles/driver_lib.dir/src/driver/motor_driver.cpp.o[0m
+[8.693s] [ 41%] [32m[1mLinking CXX static library libdriver_lib.a[0m
+[8.755s] [ 41%] Built target driver_lib
+[8.797s] [ 56%] [32mBuilding CXX object CMakeFiles/test_torque_control.dir/test/test_torque_control.cpp.o[0m
+[8.797s] [ 56%] [32mBuilding CXX object CMakeFiles/test_motor_driver_motion.dir/test/test_motor_driver_motion.cpp.o[0m
+[8.797s] [ 56%] [32mBuilding CXX object CMakeFiles/test_motor_driver_read.dir/test/test_motor_driver_read.cpp.o[0m
+[8.797s] [ 56%] [32mBuilding CXX object CMakeFiles/limb_lib.dir/src/limb/limb_controller.cpp.o[0m
+[8.797s] [ 56%] [32mBuilding CXX object CMakeFiles/limb_lib.dir/src/limb/limb_config_loader.cpp.o[0m
+[8.797s] [ 56%] [32mBuilding CXX object CMakeFiles/test_motor_driver.dir/test/test_motor_driver.cpp.o[0m
+[8.799s] [ 58%] [32mBuilding CXX object CMakeFiles/test_motor_driver_safe.dir/test/test_motor_driver_safe.cpp.o[0m
+[10.293s] [ 61%] [32m[1mLinking CXX executable test_motor_driver[0m
+[10.310s] [ 64%] [32m[1mLinking CXX executable test_motor_driver_safe[0m
+[10.337s] [ 69%] [32m[1mLinking CXX executable test_motor_driver_motion[0m
+[10.337s] [ 69%] [32m[1mLinking CXX executable test_torque_control[0m
+[10.339s] [ 71%] [32m[1mLinking CXX executable test_motor_driver_read[0m
+[10.558s] [ 71%] Built target test_motor_driver
+[10.587s] [ 71%] Built target test_torque_control
+[10.596s] [ 71%] Built target test_motor_driver_safe
+[10.597s] [ 71%] Built target test_motor_driver_motion
+[10.603s] [ 71%] Built target test_motor_driver_read
+[12.214s] [ 74%] [32m[1mLinking CXX static library liblimb_lib.a[0m
+[12.300s] [ 74%] Built target limb_lib
+[12.337s] [ 79%] [32mBuilding CXX object CMakeFiles/test_right_arm.dir/test/test_right_arm.cpp.o[0m
+[12.338s] [ 79%] [32mBuilding CXX object CMakeFiles/test_limb_controller.dir/test/test_limb_controller.cpp.o[0m
+[12.338s] [ 82%] [32mBuilding CXX object CMakeFiles/robot_lib.dir/src/robot/robot_hardware.cpp.o[0m
+[13.782s] [ 84%] [32m[1mLinking CXX executable test_limb_controller[0m
+[14.051s] [ 87%] [32m[1mLinking CXX executable test_right_arm[0m
+[14.080s] [ 87%] Built target test_limb_controller
+[14.283s] [ 87%] Built target test_right_arm
+[15.721s] [ 89%] [32m[1mLinking CXX static library librobot_lib.a[0m
+[15.809s] [ 89%] Built target robot_lib
+[15.848s] [ 94%] [32mBuilding CXX object CMakeFiles/humanoid_system_plugin.dir/src/ros2_control/humanoid_system.cpp.o[0m
+[15.848s] [ 94%] [32mBuilding CXX object CMakeFiles/test_robot_hardware.dir/test/test_robot_hardware.cpp.o[0m
+[17.279s] [ 97%] [32m[1mLinking CXX executable test_robot_hardware[0m
+[17.595s] [ 97%] Built target test_robot_hardware
+[31.101s] [100%] [32m[1mLinking CXX shared library libhumanoid_system_plugin.so[0m
+[32.202s] [100%] Built target humanoid_system_plugin
+[32.226s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --build /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface -- -j8 -l8
+[32.231s] Invoking command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface
+[32.246s] -- Install configuration: ""
+[32.246s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/humanoid_hardware_interface_plugin.xml
+[32.246s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include
+[32.247s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface
+[32.247s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/bringup
+[32.247s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/bringup/can_bringup.hpp
+[32.247s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/robot
+[32.248s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/robot/robot_hardware.hpp
+[32.248s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/protocol
+[32.248s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/protocol/canopen_protocol.hpp
+[32.248s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/protocol/motor_feedback.hpp
+[32.248s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/protocol/canopen_types.hpp
+[32.249s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/hal
+[32.249s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/hal/harmonic
+[32.249s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/hal/harmonic/eu_harmonic.h
+[32.249s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/hal/can_frame.hpp
+[32.249s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/hal/can_bus.hpp
+[32.250s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/driver
+[32.250s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/driver/motor_driver.hpp
+[32.250s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/ros2_control
+[32.250s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/ros2_control/humanoid_system.hpp
+[32.251s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/limb
+[32.251s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/limb/limb_controller.hpp
+[32.251s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/limb/limb_config_loader.hpp
+[32.251s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/safety
+[32.251s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/safety/safety_types.hpp
+[32.252s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/safety/safety_config.hpp
+[32.252s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/include/humanoid_hardware_interface/safety/safety_checker.hpp
+[32.252s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config
+[32.252s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/body.yaml
+[32.252s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/controller
+[32.253s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/controller/effort_right_arm.yaml
+[32.253s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/controller/ros2_controllers.yaml
+[32.253s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/controller/right_arm_controller.yaml
+[32.253s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/left_arm.yaml
+[32.254s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/robot.yaml
+[32.254s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/config/right_arm.yaml
+[32.254s] -- Up-to-date: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/humanoid_hardware_interface_plugin.xml
+[32.254s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libeu_harmonic.so
+[32.256s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libeu_canable.so
+[32.257s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libcontrolcan.so
+[32.257s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libcyhcs_log.so
+[32.258s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libusbcanfd.so
+[32.258s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/launch
+[32.258s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/launch/hardware.launch.py
+[32.258s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/launch/only_arm.launch.py
+[32.259s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libbringup_lib.a
+[32.259s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libhal_lib.a
+[32.260s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libprotocol_lib.a
+[32.260s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libdriver_lib.a
+[32.261s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libsafety_lib.a
+[32.261s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/liblimb_lib.a
+[32.264s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/librobot_lib.a
+[32.266s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libhumanoid_system_plugin.so
+[32.275s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/libhumanoid_system_plugin.so" to ""
+[32.275s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_can_bus
+[32.276s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_can_bus" to ""
+[32.276s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_protocol
+[32.277s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_protocol" to ""
+[32.278s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_bringup
+[32.278s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_bringup" to ""
+[32.278s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver
+[32.280s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver" to ""
+[32.280s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver_safe
+[32.280s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver_safe" to ""
+[32.281s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver_read
+[32.282s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver_read" to ""
+[32.282s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver_motion
+[32.283s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_motor_driver_motion" to ""
+[32.283s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_right_arm
+[32.284s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_right_arm" to ""
+[32.284s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_limb_controller
+[32.286s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_limb_controller" to ""
+[32.287s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_robot_hardware
+[32.289s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_robot_hardware" to ""
+[32.289s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_torque_control
+[32.290s] -- Set runtime path of "/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib/humanoid_hardware_interface/test_torque_control" to ""
+[32.290s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/environment/library_path.sh
+[32.290s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/environment/library_path.dsv
+[32.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/ament_index/resource_index/package_run_dependencies/humanoid_hardware_interface
+[32.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/ament_index/resource_index/parent_prefix_path/humanoid_hardware_interface
+[32.291s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/environment/ament_prefix_path.sh
+[32.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/environment/ament_prefix_path.dsv
+[32.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/environment/path.sh
+[32.292s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/environment/path.dsv
+[32.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/local_setup.bash
+[32.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/local_setup.sh
+[32.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/local_setup.zsh
+[32.293s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/local_setup.dsv
+[32.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.dsv
+[32.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/ament_index/resource_index/packages/humanoid_hardware_interface
+[32.294s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/humanoid_hardware_interface
+[32.295s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/cmake/ament_cmake_export_include_directories-extras.cmake
+[32.295s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/cmake/ament_cmake_export_libraries-extras.cmake
+[32.295s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/cmake/ament_cmake_export_dependencies-extras.cmake
+[32.295s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/cmake/humanoid_hardware_interfaceConfig.cmake
+[32.296s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/cmake/humanoid_hardware_interfaceConfig-version.cmake
+[32.296s] -- Installing: /home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/share/humanoid_hardware_interface/package.xml
+[32.302s] Invoked command in '/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface' returned '0': CMAKE_PREFIX_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_state_estimation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_perception:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_navigation:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_description:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_control_interface:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_bringup:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_behavior:/opt/ros/humble LD_LIBRARY_PATH=/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_msgs/lib:/home/hx-agx-orin/SONG_TEST/ros2_ws/install/humanoid_hardware_interface/lib:/opt/app/asr_service/sherpa-onnx-master/sherpa-onnx/python/sherpa_onnx/lib:/home/hx-agx-orin/miniconda3/envs/asr_service/lib/python3.10/site-packages/nvidia/cusparselt/lib:/usr/lib/aarch64-linux-gnu:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib /usr/bin/cmake --install /home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface

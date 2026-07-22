@@ -14,6 +14,7 @@
 #include "humanoid_hardware_interface/hal/can_frame.hpp"
 #include "humanoid_hardware_interface/protocol/canopen_protocol.hpp"
 #include "humanoid_hardware_interface/protocol/motor_feedback.hpp"
+#include "humanoid_hardware_interface/safety/safety_checker.hpp"
 
 #include <string>
 #include <mutex>
@@ -60,6 +61,10 @@ public:
 
         int sdo_timeout_ms  {500};           // SDO 等待超时（建议第二版默认大一点）
         int sdo_interval_ms {30};            // SDO 帧间隔
+
+        // 这个电机在所属 limb 里是第几个关节（从0开始）
+        // 用于 SafetyChecker 的通信时间戳更新
+        std::size_t joint_index {0};
     };
 
     MotorDriver(const Config& config, hal::CanBus& bus);
@@ -118,12 +123,54 @@ public:
      * @brief 读取当前力矩（对象字典 0x6077）
      */
     bool readActualTorque(int16_t& value);
+    
 
     // ------------------------------------------------------------------
     // 控制接口
     // ------------------------------------------------------------------
 
     bool sendPosition(double pos_rad);
+
+
+    // ------------------------------------------------------------------
+    // 力矩控制接口
+    // ------------------------------------------------------------------
+
+    /**
+     * @brief 切换到轮廓力矩模式（ProfileTorque，mode=4）
+     *
+     * 切换前需要电机处于使能状态。
+     * 切换成功后，调用 sendTorque() 发送力矩命令。
+     *
+     * @return true 成功切换 / false 失败
+     */
+    bool switchToTorqueMode();
+
+    /**
+     * @brief 发送目标力矩命令（SDO 写入对象字典 0x6071）
+     *
+     * 必须先调用 switchToTorqueMode() 进入力矩模式。
+     *
+     * @param torque_permille 目标力矩（额定力矩千分之一）
+     *                        正值正向，负值反向
+     *                        建议从小值开始测试（如 50 = 5% 额定）
+     * @return true 成功 / false 失败
+     */
+    bool sendTorque(int16_t torque_permille);
+
+    /**
+     * @brief 切回 IP 插补位置模式（InterpolatedPosition，mode=7）
+     *
+     * 内部流程：
+     *   1. 发送 0 力矩
+     *   2. 等待 200ms
+     *   3. 调用 configIpMode() 重新配置 TPDO/RPDO 并切回 IP 模式
+     *
+     * @param period_ms 插补周期（毫秒），默认 5ms
+     * @return true 成功 / false 失败
+     */
+    bool switchToPositionMode(int period_ms = 5);
+
 
     // ------------------------------------------------------------------
     // 状态查询接口
@@ -142,6 +189,28 @@ public:
     // ------------------------------------------------------------------
 
     void onFrame(const hal::CanFrame& frame);
+
+
+    // 注入安全检查器
+    // 由 LimbController 在创建完 SafetyChecker 后调用
+    void setSafetyChecker(safety::SafetyChecker* checker);
+
+
+    // ------------------------------------------------------------------
+    // 发送诊断接口
+    // ------------------------------------------------------------------
+
+    /// 位置命令发送成功次数
+    uint64_t getSendSuccessCount() const;
+
+    /// 位置命令发送失败次数
+    uint64_t getSendFailCount() const;
+
+    /// 最近一次位置命令发送是否成功
+    bool getLastSendOk() const;
+
+    /// 最近一次位置命令发送失败原因
+    std::string getLastSendErrorMessage() const;
 
 private:
 
@@ -244,6 +313,32 @@ private:
 
     // 调试用
     double last_cmd_pos_rad_ {0.0};
+
+
+    //新增：安全检查器指针（不拥有，只借用）
+    safety::SafetyChecker* safety_checker_ {nullptr};
+
+
+    // ------------------------------------------------------------------
+    // 发送诊断信息（P1-1 Step 3）
+    // ------------------------------------------------------------------
+
+    /// 位置命令发送成功次数
+    std::atomic<uint64_t> send_success_count_ {0};
+
+    /// 位置命令发送失败次数
+    std::atomic<uint64_t> send_fail_count_ {0};
+
+    /// 最近一次位置命令发送是否成功
+    std::atomic<bool> last_send_ok_ {true};
+
+    /// 最近一次发送失败原因（字符串需要互斥保护）
+    mutable std::mutex send_diag_mtx_;
+    std::string last_send_error_message_;
+
+
+    /// CanBus 的设备索引（用于调用厂商高级 API）
+    int bus_device_index_ {0};
 };
 
 } // namespace driver

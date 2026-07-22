@@ -1,0 +1,241 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-8346fb8d0b92a8fc0f6a.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "humanoid_hardware_interface",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "bringup_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bringup_lib-e1e37d283fa35b1cd462.json",
+					"name" : "bringup_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "driver_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-driver_lib-6e1f99787e3555195360.json",
+					"name" : "driver_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hal_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hal_lib-70b696d6092bd5327f0d.json",
+					"name" : "hal_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "humanoid_hardware_interface_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-humanoid_hardware_interface_uninstall-0b12ce3a55efcec0258a.json",
+					"name" : "humanoid_hardware_interface_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "humanoid_system_plugin::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-humanoid_system_plugin-a2baccf8f307262f4524.json",
+					"name" : "humanoid_system_plugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "limb_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-limb_lib-3c1f8ef5a0805ae4a95b.json",
+					"name" : "limb_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "protocol_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-protocol_lib-2810e33bf7b206ec1a17.json",
+					"name" : "protocol_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "robot_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-robot_lib-9c852e3b74834cf5aaa7.json",
+					"name" : "robot_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "safety_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-safety_lib-8006e5fbfc24f9136239.json",
+					"name" : "safety_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_bringup::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_bringup-0fa7f6aaccf4f9f2416a.json",
+					"name" : "test_bringup",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_can_bus::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_can_bus-dc1941bd40a2016218f0.json",
+					"name" : "test_can_bus",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_limb_controller::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_limb_controller-dd1b623099ac3cc877e4.json",
+					"name" : "test_limb_controller",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_motor_driver::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_motor_driver-98e5a949e6162efcbe48.json",
+					"name" : "test_motor_driver",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_motor_driver_motion::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_motor_driver_motion-1183d799ac7f8b901c8f.json",
+					"name" : "test_motor_driver_motion",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_motor_driver_read::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_motor_driver_read-dda9939a97cb6ea4ece9.json",
+					"name" : "test_motor_driver_read",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_motor_driver_safe::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_motor_driver_safe-d5aa1f8e2bcf2ebbc7cf.json",
+					"name" : "test_motor_driver_safe",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_protocol::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_protocol-241e36008e501d006fed.json",
+					"name" : "test_protocol",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_right_arm::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_right_arm-b655b4d29d84088f2339.json",
+					"name" : "test_right_arm",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_robot_hardware::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_robot_hardware-03851dc03fdfc1f18d13.json",
+					"name" : "test_robot_hardware",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_torque_control::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_torque_control-83bbc34576310060aa95.json",
+					"name" : "test_torque_control",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-6ae142be41338387094b.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/hx-agx-orin/SONG_TEST/ros2_ws/build/humanoid_hardware_interface",
+		"source" : "/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_hardware_interface"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

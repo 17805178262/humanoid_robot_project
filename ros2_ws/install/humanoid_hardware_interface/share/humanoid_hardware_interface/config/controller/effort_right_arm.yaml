@@ -1,0 +1,11 @@
+/**:
+  ros__parameters:
+    joints:
+      - Rarm_joint
+      - Rarm_joint1
+      - Rarm_joint2
+      - Rarm_joint3
+      - Rarm_joint4
+      - Rarm_joint5
+      - Rarm_joint6
+    interface_name: effort

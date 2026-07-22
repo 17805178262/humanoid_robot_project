@@ -1,0 +1,6 @@
+setup.py
+humanoid_msgs/__init__.py
+humanoid_msgs.egg-info/PKG-INFO
+humanoid_msgs.egg-info/SOURCES.txt
+humanoid_msgs.egg-info/dependency_links.txt
+humanoid_msgs.egg-info/top_level.txt

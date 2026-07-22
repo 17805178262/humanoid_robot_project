@@ -1,0 +1,6 @@
+msg/HardwareStatus.idl
+msg/HardwareStatus.msg
+msg/LimbStatus.idl
+msg/LimbStatus.msg
+msg/MotorStatus.idl
+msg/MotorStatus.msg
