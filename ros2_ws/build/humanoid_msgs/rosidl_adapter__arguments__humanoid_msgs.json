@@ -1,8 +1,0 @@
-{
-  "package_name": "humanoid_msgs",
-  "non_idl_tuples": [
-    "/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs:msg/MotorStatus.msg",
-    "/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs:msg/LimbStatus.msg",
-    "/home/hx-agx-orin/SONG_TEST/ros2_ws/src/humanoid_msgs:msg/HardwareStatus.msg"
-  ]
-}

@@ -1,2 +1,0 @@
-/usr/bin/ar qc libsafety_lib.a CMakeFiles/safety_lib.dir/src/safety/safety_checker.cpp.o
-/usr/bin/ranlib libsafety_lib.a

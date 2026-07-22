@@ -1,2 +1,0 @@
-/usr/bin/ar qc liblimb_lib.a CMakeFiles/limb_lib.dir/src/limb/limb_controller.cpp.o CMakeFiles/limb_lib.dir/src/limb/limb_config_loader.cpp.o
-/usr/bin/ranlib liblimb_lib.a

@@ -1,2 +1,0 @@
-/usr/bin/ar qc libbringup_lib.a CMakeFiles/bringup_lib.dir/src/bringup/can_bringup.cpp.o
-/usr/bin/ranlib libbringup_lib.a
