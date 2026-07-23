@@ -1,0 +1,77 @@
+# =========================
+# ROS / Catkin / Colcon 编译与工作空间
+# =========================
+# ROS 1 (Catkin) 的编译和开发目录
+build/
+devel/
+# ROS 2 (Colcon) 的编译、安装和日志目录
+install/
+log/
+# 通用的日志目录
+logs/
+# Catkin 工具配置目录
+.catkin_tools/
+# 编译数据库文件
+compile_commands.json
+
+# =========================
+# 编译产物与二进制文件 (C/C++)
+# =========================
+# 目标文件
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+# 静态库
+*.a
+*.lib
+# 可执行文件
+*.exe
+*.out
+*.app
+# 预处理文件
+*.i
+# 其他编译相关
+*.d
+*.la
+*.lo
+
+# =========================
+# Python 缓存
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# =========================
+# IDE / 编辑器 配置文件
+# =========================
+# Visual Studio Code
+.vscode/
+# JetBrains (CLion, PyCharm等)
+.idea/
+*.iml
+# Vim
+*.swp
+*.swo
+*~
+# Visual Studio
+.vs/
+# 通用 macOS
+.DS_Store
+
+# =========================
+# 其他临时文件与系统文件
+# =========================
+# 各种临时文件
+*.tmp
+*.log
+# Linux 系统隐藏文件
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
