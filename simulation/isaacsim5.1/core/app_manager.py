@@ -1,6 +1,6 @@
 """
 core/app_manager.py — Isaac Sim 5.1
-负责：SimulationApp 的启动和关闭
+负责:SimulationApp 的启动和关闭
 """
 
 from isaacsim import SimulationApp

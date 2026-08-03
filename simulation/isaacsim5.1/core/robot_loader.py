@@ -32,7 +32,7 @@ class RobotLoader:
         参数:
             world  : WorldManager.world
             stage  : omni.usd.get_context().get_stage()
-            config : OmegaConf cfg（已 merge scene + robot）
+            config : OmegaConf cfg(已 merge scene + robot)
         """
         self.world = world
         self.stage = stage

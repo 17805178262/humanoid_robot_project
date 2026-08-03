@@ -863,7 +863,7 @@ bool MotorDriver::sendSdoWriteAndWaitAck(const hal::CanFrame& frame,
 
     if (reply.cmd != 0x60) {
         std::cerr << "[MotorDriver:" << config_.name << "] "
-                  << "收到的不是 SDO 写确认，cmd=0x"
+                  << "收到的不是 SDO 写确认,cmd=0x"
                   << std::hex << static_cast<int>(reply.cmd)
                   << std::dec << std::endl;
         return false;

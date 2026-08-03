@@ -28,6 +28,7 @@
 // 标准库
 #include <cstring>      // std::memcpy
 #include <iostream>     // std::cout, std::cerr
+#include <array>
 
 namespace humanoid_hardware_interface {
 namespace hal {
@@ -44,11 +45,9 @@ namespace hal {
 //   - 辅助转换函数
 //   - 注册给厂商库的全局回调函数
 // ==========================================================================
-namespace
-{
+namespace{
 
 /// 最大支持的 CAN 设备数量
-/// 你现在有3路（左臂、右臂、身体），预留到8个够用了
 /// constexpr：编译期常量，比 #define 更安全（有类型检查）
 constexpr unsigned int kMaxDevices = 8;
 
@@ -94,22 +93,52 @@ BusEntry g_registry[kMaxDevices] = {};
  *   但厂商 API 要求传入 harmonic_Baudrate 枚举值
  *   这个函数做转换
  */
+constexpr std::array<std::pair<int, harmonic_Baudrate>, 7> kRateMap = {{
+    {10, harmonic_Baudrate_10},
+    {20, harmonic_Baudrate_20},
+    {50, harmonic_Baudrate_50},
+    {100, harmonic_Baudrate_100},
+    {250, harmonic_Baudrate_250},
+    {500, harmonic_Baudrate_500},
+    {1000, harmonic_Baudrate_1000}
+}};
+
+constexpr harmonic_Baudrate kDefaultBaudrate = harmonic_Baudrate_1000;
+
+
+
 harmonic_Baudrate toBaudrate(int baudrate)
 {
-    switch (baudrate) {
-        case 10:   return harmonic_Baudrate_10;
-        case 20:   return harmonic_Baudrate_20;
-        case 50:   return harmonic_Baudrate_50;
-        case 100:  return harmonic_Baudrate_100;
-        case 250:  return harmonic_Baudrate_250;
-        case 500:  return harmonic_Baudrate_500;
-        case 1000: return harmonic_Baudrate_1000;
-        default:
-            std::cerr << "[CanBus] unknown baudrate: " << baudrate
-                      << ", using default 1Mbps" << std::endl;
-            return harmonic_Baudrate_1000;
+    // 手动循环（确保在 C++17 中也能用作 constexpr）
+    for (const auto& [key, value] : kRateMap) {
+        if (key == baudrate) {
+            return value;
+        }
     }
+
+    // 如果没找到，打印警告并返回默认值
+    std::cerr << "[CanBus] unknown baudrate: " << baudrate
+              << ", using default 1Mbps" << std::endl;
+    return kDefaultBaudrate;
 }
+
+// 原写写法
+// harmonic_Baudrate toBaudrate(int baudrate)
+// {
+//     switch (baudrate) {
+//         case 10:   return harmonic_Baudrate_10;
+//         case 20:   return harmonic_Baudrate_20;
+//         case 50:   return harmonic_Baudrate_50;
+//         case 100:  return harmonic_Baudrate_100;
+//         case 250:  return harmonic_Baudrate_250;
+//         case 500:  return harmonic_Baudrate_500;
+//         case 1000: return harmonic_Baudrate_1000;
+//         default:
+//             std::cerr << "[CanBus] unknown baudrate: " << baudrate
+//                       << ", using default 1Mbps" << std::endl;
+//             return harmonic_Baudrate_1000;
+//     }
+// }
 
 /**
  * @brief 将厂商返回值转换为可读字符串
@@ -194,9 +223,7 @@ void globalRecvCb(huint8 devIndex, const harmonic_CanMsg* msg)
     frame.id = static_cast<uint32_t>(msg->canId);
 
     // 安全截断长度（防止厂商返回异常值）
-    const uint8_t safe_len =
-        (msg->len <= 8) ? static_cast<uint8_t>(msg->len)
-                        : static_cast<uint8_t>(8);
+    const uint8_t safe_len = (msg->len <= 8) ? static_cast<uint8_t>(msg->len) : static_cast<uint8_t>(8);
     frame.len = safe_len;
 
     // 复制数据

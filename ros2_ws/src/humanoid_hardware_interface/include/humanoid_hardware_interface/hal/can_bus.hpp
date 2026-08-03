@@ -66,11 +66,6 @@ using CanReceiveCb = std::function<void(const CanFrame&)>;
  *
  * 一个 CanBus 对象 = 一路物理 CAN 接口
  *
- * 用 class 而不是 struct 的原因：
- *   它是"资源管理者"，不是纯数据
- *   它要管理设备的打开/关闭（资源生命周期）
- *   它要保护内部状态（is_open_ 不能被外部随意修改）
- *   它要提供行为接口（open / close / send）
  *
  * 使用示例（3路CAN总线）：
  *   CanBus left_arm_bus(left_arm_config);    // 左臂

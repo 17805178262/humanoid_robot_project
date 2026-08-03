@@ -1,6 +1,6 @@
 """
 core/world_manager.py — Isaac Sim 5.1
-负责：World 创建、地面、灯光、reset、step、save
+负责:World 创建、地面、灯光、reset、step、save
 """
 
 import os
